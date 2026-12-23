@@ -41,7 +41,24 @@ const sections = [
       { text: 'Access test cases', link: '/permissions/access-tests' }
     ]
   },
-  { no: '05', text: 'Data Architecture', link: '/data-architecture/' },
+  {
+    no: '05',
+    text: 'Data Architecture',
+    link: '/data-architecture/',
+    items: [
+      { text: 'Architecture decisions', link: '/data-architecture/decisions' },
+      { text: 'Naming conventions', link: '/data-architecture/conventions' },
+      { text: 'Entity relationship diagram', link: '/data-architecture/erd' },
+      { text: 'Customers and properties', link: '/data-architecture/customers-properties' },
+      { text: 'Assets', link: '/data-architecture/assets' },
+      { text: 'Requests and SLA', link: '/data-architecture/requests-sla' },
+      { text: 'Work orders and expenses', link: '/data-architecture/work-orders' },
+      { text: 'Technicians', link: '/data-architecture/technicians' },
+      { text: 'Preventive maintenance', link: '/data-architecture/preventive-maintenance' },
+      { text: 'Vendors', link: '/data-architecture/vendors' },
+      { text: 'Platform and reference lists', link: '/data-architecture/platform' }
+    ]
+  },
   { no: '06', text: 'Module Specifications', link: '/modules/' },
   { no: '07', text: 'Salesforce Automation', link: '/automation/' },
   { no: '08', text: 'Apex Development', link: '/apex/' },
@@ -75,6 +92,7 @@ export default withMermaid(
         { text: 'BRD', link: '/business-requirements/brd' },
         { text: 'FRS', link: '/functional-requirements/' },
         { text: 'Permissions', link: '/permissions/' },
+        { text: 'Data model', link: '/data-architecture/' },
         { text: 'Module template', link: '/templates/module-template' },
         { text: 'v1.0', items: [{ text: 'Changelog', link: '/getting-started/changelog' }] }
       ],
