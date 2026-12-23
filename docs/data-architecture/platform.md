@@ -13,6 +13,7 @@ One record, `Default`, holds the configurable values (ADR-007).
 | Default plan lead time       | `Default_Lead_Time_Days__c`     | Number (2,0)  | 14      | FR-PM-004.1  |
 | Default max jobs per day     | `Default_Max_Jobs__c`           | Number (2,0)  | 6       | FR-TEC-003.3 |
 | Warranty expiring window     | `Warranty_Expiring_Days__c`     | Number (3,0)  | 60      | FR-AST-004.2 |
+| Log retention days           | `Log_Retention_Days__c`         | Number (3,0)  | 90      | FR-GEN-061   |
 
 ## Application log — `Application_Log__c`
 
@@ -28,7 +29,7 @@ Records unexpected errors and integration failures for the support team (FR-GEN-
 | Record ID   | `Record_Id__c`   | Text (18)          | The record being processed     |
 | User        | `User__c`        | Lookup (User)      |                                |
 
-Logs older than 90 days are deleted by a scheduled job.
+A weekly scheduled job deletes logs older than `Log_Retention_Days__c` (default 90 days).
 
 ## Global value sets
 
