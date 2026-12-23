@@ -18,6 +18,9 @@ Every item in this documentation has a stable ID. IDs are never reused or renumb
 | `NT-<module>-` | Notification               | `NT-REQ-001`   |
 | `AC-<module>-` | Acceptance criterion       | `AC-REQ-002`   |
 | `OQ-<module>-` | Open question              | `OQ-REQ-001`   |
+| `SP-`          | Security principle         | `SP-004`       |
+| `SR-`          | Sharing rule               | `SR-001`       |
+| `AS-`          | Automated sharing action   | `AS-003`       |
 | `NFR-`         | Non-functional requirement | `NFR-004`      |
 | `KPI-`         | Key performance indicator  | `KPI-004`      |
 | `TC-<module>-` | Test case                  | `TC-REQ-002`   |
@@ -38,6 +41,7 @@ Every item in this documentation has a stable ID. IDs are never reused or renumb
 | `EXP` | Expense Management             |
 | `REP` | Reporting and Dashboards       |
 | `GEN` | General system behaviour       |
+| `SEC` | Security and access            |
 
 ## Traceability chain
 

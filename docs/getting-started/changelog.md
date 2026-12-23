@@ -2,6 +2,7 @@
 
 ## v1.0 — Draft
 
+- Permission model FO360-SEC-001 v1.0 published (draft for review): personas, object, field, record and action access, and 18 access tests.
 - Functional Requirements Specification FO360-FRS-001 v1.0 published (draft for review): 11 module pages.
 - Business Requirements Document FO360-BRD-001 v1.0 published (draft for review).
 - Documentation website created with 14 sections.

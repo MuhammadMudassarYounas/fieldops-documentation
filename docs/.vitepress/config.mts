@@ -28,7 +28,19 @@ const sections = [
       { text: 'Reports and dashboards', link: '/functional-requirements/reports-dashboards' }
     ]
   },
-  { no: '04', text: 'User Roles & Permissions', link: '/permissions/' },
+  {
+    no: '04',
+    text: 'User Roles & Permissions',
+    link: '/permissions/',
+    items: [
+      { text: 'Personas and permission sets', link: '/permissions/personas' },
+      { text: 'Object access matrix', link: '/permissions/object-access' },
+      { text: 'Field access', link: '/permissions/field-access' },
+      { text: 'Record access and sharing', link: '/permissions/record-access' },
+      { text: 'Action permissions', link: '/permissions/action-permissions' },
+      { text: 'Access test cases', link: '/permissions/access-tests' }
+    ]
+  },
   { no: '05', text: 'Data Architecture', link: '/data-architecture/' },
   { no: '06', text: 'Module Specifications', link: '/modules/' },
   { no: '07', text: 'Salesforce Automation', link: '/automation/' },
@@ -62,6 +74,7 @@ export default withMermaid(
         { text: 'Home', link: '/' },
         { text: 'BRD', link: '/business-requirements/brd' },
         { text: 'FRS', link: '/functional-requirements/' },
+        { text: 'Permissions', link: '/permissions/' },
         { text: 'Module template', link: '/templates/module-template' },
         { text: 'v1.0', items: [{ text: 'Changelog', link: '/getting-started/changelog' }] }
       ],
