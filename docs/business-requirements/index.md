@@ -17,8 +17,8 @@ This section describes **what the business needs** from FieldOps 360, and why. H
 | Document                              | Status         |
 | ------------------------------------- | -------------- |
 | Business Requirements Document        | Draft complete |
-| Functional Requirements Specification | Next           |
-| Permission Matrix                     | Pending        |
+| Functional Requirements Specification | Draft complete |
+| Permission Matrix                     | Next           |
 | Object & Field Dictionary             | Pending        |
 | Flow Specifications                   | Pending        |
 | Technical Specifications              | Pending        |
