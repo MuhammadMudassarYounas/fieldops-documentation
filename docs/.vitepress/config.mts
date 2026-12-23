@@ -1,0 +1,67 @@
+import { defineConfig } from 'vitepress';
+
+// One entry per documentation section. `link` is the section's folder under /docs.
+const sections = [
+  { no: '01', text: 'Getting Started', link: '/getting-started/' },
+  { no: '02', text: 'Business Requirements', link: '/business-requirements/' },
+  { no: '03', text: 'Functional Requirements', link: '/functional-requirements/' },
+  { no: '04', text: 'User Roles & Permissions', link: '/permissions/' },
+  { no: '05', text: 'Data Architecture', link: '/data-architecture/' },
+  { no: '06', text: 'Module Specifications', link: '/modules/' },
+  { no: '07', text: 'Salesforce Automation', link: '/automation/' },
+  { no: '08', text: 'Apex Development', link: '/apex/' },
+  { no: '09', text: 'LWC Development', link: '/lwc/' },
+  { no: '10', text: 'Reports & Analytics', link: '/reports/' },
+  { no: '11', text: 'Integrations', link: '/integrations/' },
+  { no: '12', text: 'Quality Assurance', link: '/quality-assurance/' },
+  { no: '13', text: 'DevOps & Deployment', link: '/devops/' },
+  { no: '14', text: 'Client Delivery', link: '/client-delivery/' }
+];
+
+export default defineConfig({
+  title: 'FieldOps 360 Docs',
+  description: 'Business & technical documentation for the FieldOps 360 Salesforce platform',
+  lang: 'en-US',
+  // Served from https://<user>.github.io/fieldops-documentation/
+  base: '/fieldops-documentation/',
+  cleanUrls: true,
+  lastUpdated: true,
+  // Any broken internal link fails the build, and so fails the pull request check.
+  ignoreDeadLinks: false,
+  markdown: {
+    lineNumbers: false
+  },
+  themeConfig: {
+    siteTitle: 'FieldOps 360 Docs',
+    nav: [
+      { text: 'Home', link: '/' },
+      { text: 'BRD', link: '/business-requirements/' },
+      { text: 'Module template', link: '/templates/module-template' },
+      { text: 'v1.0', items: [{ text: 'Changelog', link: '/getting-started/changelog' }] }
+    ],
+    sidebar: [
+      {
+        text: 'Documentation',
+        items: sections.map((s) => ({ text: `${s.no} ${s.text}`, link: s.link }))
+      },
+      {
+        text: 'Standards',
+        items: [
+          { text: 'Module template', link: '/templates/module-template' },
+          { text: 'Requirement ID conventions', link: '/getting-started/requirement-ids' }
+        ]
+      }
+    ],
+    search: { provider: 'local' },
+    outline: { level: [2, 3], label: 'On this page' },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/MuhammadMudassarYounas/fieldops-documentation' }],
+    editLink: {
+      pattern: 'https://github.com/MuhammadMudassarYounas/fieldops-documentation/edit/main/docs/:path',
+      text: 'Suggest a change to this page'
+    },
+    footer: {
+      message: 'FieldOps 360 — Business & Technical Documentation',
+      copyright: 'Version 1.0 — Draft'
+    }
+  }
+});
