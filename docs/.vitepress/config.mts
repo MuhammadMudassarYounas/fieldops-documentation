@@ -10,7 +10,24 @@ const sections = [
     link: '/business-requirements/',
     items: [{ text: 'BRD — FO360-BRD-001', link: '/business-requirements/brd' }]
   },
-  { no: '03', text: 'Functional Requirements', link: '/functional-requirements/' },
+  {
+    no: '03',
+    text: 'Functional Requirements',
+    link: '/functional-requirements/',
+    items: [
+      { text: 'General system behaviour', link: '/functional-requirements/general' },
+      { text: 'Customer management', link: '/functional-requirements/customers' },
+      { text: 'Property management', link: '/functional-requirements/properties' },
+      { text: 'Asset management', link: '/functional-requirements/assets' },
+      { text: 'Maintenance requests', link: '/functional-requirements/maintenance-requests' },
+      { text: 'Work orders', link: '/functional-requirements/work-orders' },
+      { text: 'Technicians and assignment', link: '/functional-requirements/technicians-assignment' },
+      { text: 'Preventive maintenance', link: '/functional-requirements/preventive-maintenance' },
+      { text: 'SLA management', link: '/functional-requirements/sla' },
+      { text: 'Vendors and expenses', link: '/functional-requirements/vendors-expenses' },
+      { text: 'Reports and dashboards', link: '/functional-requirements/reports-dashboards' }
+    ]
+  },
   { no: '04', text: 'User Roles & Permissions', link: '/permissions/' },
   { no: '05', text: 'Data Architecture', link: '/data-architecture/' },
   { no: '06', text: 'Module Specifications', link: '/modules/' },
@@ -44,6 +61,7 @@ export default withMermaid(
       nav: [
         { text: 'Home', link: '/' },
         { text: 'BRD', link: '/business-requirements/brd' },
+        { text: 'FRS', link: '/functional-requirements/' },
         { text: 'Module template', link: '/templates/module-template' },
         { text: 'v1.0', items: [{ text: 'Changelog', link: '/getting-started/changelog' }] }
       ],
