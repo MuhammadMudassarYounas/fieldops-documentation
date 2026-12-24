@@ -16,6 +16,7 @@ const sections = [
     link: '/functional-requirements/',
     items: [
       { text: 'General system behaviour', link: '/functional-requirements/general' },
+      { text: 'Operations dashboard', link: '/functional-requirements/operations-dashboard' },
       { text: 'Customer management', link: '/functional-requirements/customers' },
       { text: 'Property management', link: '/functional-requirements/properties' },
       { text: 'Asset management', link: '/functional-requirements/assets' },
@@ -63,7 +64,12 @@ const sections = [
   { no: '07', text: 'Salesforce Automation', link: '/automation/' },
   { no: '08', text: 'Apex Development', link: '/apex/' },
   { no: '09', text: 'LWC Development', link: '/lwc/' },
-  { no: '10', text: 'Reports & Analytics', link: '/reports/' },
+  {
+    no: '10',
+    text: 'Reports & Analytics',
+    link: '/reports/',
+    items: [{ text: 'Operations dashboard', link: '/reports/operations-dashboard' }]
+  },
   { no: '11', text: 'Integrations', link: '/integrations/' },
   {
     no: '12',

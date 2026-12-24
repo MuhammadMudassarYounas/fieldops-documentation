@@ -8,7 +8,7 @@ Give each role the numbers it needs to run the operation, from a technician's ow
 | ------------------------ | ---------------------------- |
 | SC-012                   | This module                  |
 | FR-REP-001 to FR-REP-005 | Reports and dashboards below |
-| KPI-001 to KPI-010       | KPI definitions              |
+| KPI-001 to KPI-012       | KPI definitions              |
 | BP-009, BO-006           | Role-based dashboards        |
 
 Detailed report designs (filters, groupings, chart types) are specified in [10 Reports & Analytics](/reports/).
@@ -19,7 +19,7 @@ Who can do what in this module. ✓ means allowed. The full rules are in [04 Use
 
 | Action                           | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
 | -------------------------------- | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
-| Operations overview dashboard    |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Operations dashboard             |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
 | Coordinator workboard            |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
 | SLA performance dashboard        |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
 | Technician home                  |      —      |      —      |     ✓      |     —      |      —      |   ✓   |
@@ -27,7 +27,7 @@ Who can do what in this module. ✓ means allowed. The full rules are in [04 Use
 | Preventive maintenance dashboard |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
 | Export a report to Excel         |      —      |      —      |     —      |     —      |      —      |   ✓   |
 
-The Business Owner sees the Operations overview and SLA performance dashboards through the Operations Manager group. Every report shows only records the viewer can access (FR-REP-006.1). Export is given per user, as each client decides (FR-REP-006.2).
+The Business Owner sees the Operations dashboard and SLA performance dashboards through the Operations Manager group. Every report shows only records the viewer can access (FR-REP-006.1). Export is given per user, as each client decides (FR-REP-006.2).
 
 ## Preconditions
 
@@ -49,6 +49,8 @@ What must already be true before a user can start the work in this module.
 
 ## KPI definitions
 
+KPI-011 and KPI-012 are new, added for the [Operations dashboard](./operations-dashboard); they must be confirmed in the BRD review.
+
 | KPI     | Name                              | Definition                                                                              | Source      | Default period |
 | ------- | --------------------------------- | --------------------------------------------------------------------------------------- | ----------- | -------------- |
 | KPI-001 | Total Requests                    | Requests with Received at in the period                                                 | Requests    | This month     |
@@ -61,6 +63,8 @@ What must already be true before a user can start the work in this module.
 | KPI-008 | Maintenance Cost                  | Sum of Approved expenses, in company currency                                           | Expenses    | This month     |
 | KPI-009 | Preventive Maintenance Completion | Preventive work orders Closed ÷ Preventive work orders due in the period × 100          | Work orders | This month     |
 | KPI-010 | Overdue Work Orders               | Open work orders past their request's resolution due, or past scheduled end             | Work orders | Now            |
+| KPI-011 | Critical Open Requests            | Open requests with priority Critical                                                    | Requests    | Now            |
+| KPI-012 | Pending Work Orders               | Work orders with status New, Scheduled or Assigned (OQ-DASH-001)                        | Work orders | Now            |
 
 ## Detailed requirements
 
@@ -80,14 +84,14 @@ What must already be true before a user can start the work in this module.
 
 ## Dashboards
 
-| Dashboard              | Audience                           | Content                                                                             |
-| ---------------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
-| Operations overview    | Operations Manager, Business Owner | KPI-001 to KPI-004, KPI-010, open requests by priority, breaches this week          |
-| Coordinator workboard  | Service Coordinators               | New and Pending requests, at-risk SLAs, unassigned work orders, technician workload |
-| SLA performance        | Operations Manager, Business Owner | KPI-004 to KPI-006 trends by month, customer and priority                           |
-| Technician home        | Field Technicians                  | My jobs today, my open jobs, my completed jobs this month                           |
-| Cost overview          | Finance Manager                    | KPI-008 trends, cost by customer and category, expenses awaiting approval           |
-| Preventive maintenance | Operations Manager                 | KPI-009, plans due in 30 days, failed checklist items                               |
+| Dashboard                                      | Audience                           | Content                                                                                                               |
+| ---------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [Operations dashboard](./operations-dashboard) | Operations Manager, Business Owner | Specified in full in [MOD-001](./operations-dashboard): KPI-001 to KPI-012 cards and charts, filters, latest requests |
+| Coordinator workboard                          | Service Coordinators               | New and Pending requests, at-risk SLAs, unassigned work orders, technician workload                                   |
+| SLA performance                                | Operations Manager, Business Owner | KPI-004 to KPI-006 trends by month, customer and priority                                                             |
+| Technician home                                | Field Technicians                  | My jobs today, my open jobs, my completed jobs this month                                                             |
+| Cost overview                                  | Finance Manager                    | KPI-008 trends, cost by customer and category, expenses awaiting approval                                             |
+| Preventive maintenance                         | Operations Manager                 | KPI-009, plans due in 30 days, failed checklist items                                                                 |
 
 ## User journey
 
@@ -95,7 +99,7 @@ What must already be true before a user can start the work in this module.
 
 | Step | Actor       | Action                                                  | System response                                                                     |
 | ---- | ----------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 1    | Ops Manager | Opens the **Operations overview** dashboard             | Shows KPI-001 to KPI-004, KPI-010, open requests by priority and breaches this week |
+| 1    | Ops Manager | Opens the **Operations dashboard**                      | Shows KPI-001 to KPI-004, KPI-010, open requests by priority and breaches this week |
 | 2    | Ops Manager | Clicks a chart segment, for example Overdue work orders | Opens the underlying report with that filter                                        |
 | 3    | Ops Manager | Opens a record from the report                          | Shows the record, if the user can access it                                         |
 | 4    | Ops Manager | If they have export permission, exports the report      | Downloads an Excel file                                                             |

@@ -27,24 +27,26 @@ Every item in this documentation has a stable ID. IDs are never reused or renumb
 | `NFR-`         | Non-functional requirement   | `NFR-004`      |
 | `KPI-`         | Key performance indicator    | `KPI-004`      |
 | `TC-<module>-` | Test case                    | `TC-REQ-002`   |
+| `MOD-`         | Module (FRD module number)   | `MOD-001`      |
 
 ## Module codes
 
-| Code  | Module                         |
-| ----- | ------------------------------ |
-| `CUS` | Customer Management            |
-| `PRO` | Property Management            |
-| `AST` | Asset Management               |
-| `REQ` | Maintenance Request Management |
-| `WO`  | Work Order Management          |
-| `TEC` | Technician Management          |
-| `PM`  | Preventive Maintenance         |
-| `SLA` | SLA Management                 |
-| `VEN` | Vendor Management              |
-| `EXP` | Expense Management             |
-| `REP` | Reporting and Dashboards       |
-| `GEN` | General system behaviour       |
-| `SEC` | Security and access            |
+| Code   | Module                         |
+| ------ | ------------------------------ |
+| `CUS`  | Customer Management            |
+| `PRO`  | Property Management            |
+| `AST`  | Asset Management               |
+| `REQ`  | Maintenance Request Management |
+| `WO`   | Work Order Management          |
+| `TEC`  | Technician Management          |
+| `PM`   | Preventive Maintenance         |
+| `SLA`  | SLA Management                 |
+| `VEN`  | Vendor Management              |
+| `EXP`  | Expense Management             |
+| `REP`  | Reporting and Dashboards       |
+| `DASH` | Operations Dashboard (MOD-001) |
+| `GEN`  | General system behaviour       |
+| `SEC`  | Security and access            |
 
 ## Traceability chain
 
