@@ -65,7 +65,12 @@ const sections = [
   { no: '09', text: 'LWC Development', link: '/lwc/' },
   { no: '10', text: 'Reports & Analytics', link: '/reports/' },
   { no: '11', text: 'Integrations', link: '/integrations/' },
-  { no: '12', text: 'Quality Assurance', link: '/quality-assurance/' },
+  {
+    no: '12',
+    text: 'Quality Assurance',
+    link: '/quality-assurance/',
+    items: [{ text: 'Traceability matrix', link: '/quality-assurance/traceability-matrix' }]
+  },
   { no: '13', text: 'DevOps & Deployment', link: '/devops/' },
   { no: '14', text: 'Client Delivery', link: '/client-delivery/' }
 ];
