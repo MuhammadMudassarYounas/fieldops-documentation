@@ -3,7 +3,7 @@
 | Document information | Details                                     |
 | -------------------- | ------------------------------------------- |
 | Document ID          | FO360-FRS-001                               |
-| Version              | 1.1                                         |
+| Version              | 1.2                                         |
 | Status               | Draft for review                            |
 | Parent document      | [FO360-BRD-001](/business-requirements/brd) |
 | Intended audience    | Business analysts, Salesforce team, QA      |
@@ -98,3 +98,4 @@ All open questions from every module, for the discovery workshop.
 | ------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft                                                                                                |
 | 1.1     | 2026-12-24 | FieldOps 360 Project Team | AC-REQ-002 starts from Under Review; work order diagram shows every cancellation the transition table allows |
+| 1.2     | 2026-12-24 | FieldOps 360 Project Team | VR-PRO-005 added: a service location with child locations cannot be deleted                                  |

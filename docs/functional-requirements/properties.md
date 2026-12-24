@@ -61,12 +61,13 @@ Record every building or site the organisation maintains, and the individual loc
 
 ## Validations and messages
 
-| ID         | Rule                                                          | Message                                                         |
-| ---------- | ------------------------------------------------------------- | --------------------------------------------------------------- |
-| VR-PRO-001 | The property's customer must be Active.                       | You can only add properties to active customers.                |
-| VR-PRO-002 | A service location's parent must belong to the same property. | The parent location must be in the same property.               |
-| VR-PRO-003 | The location hierarchy cannot be deeper than three levels.    | Locations can be nested up to three levels deep.                |
-| VR-PRO-004 | The site contact must belong to the property's customer.      | The site contact must be a contact of this property's customer. |
+| ID         | Rule                                                           | Message                                                         |
+| ---------- | -------------------------------------------------------------- | --------------------------------------------------------------- |
+| VR-PRO-001 | The property's customer must be Active.                        | You can only add properties to active customers.                |
+| VR-PRO-002 | A service location's parent must belong to the same property.  | The parent location must be in the same property.               |
+| VR-PRO-003 | The location hierarchy cannot be deeper than three levels.     | Locations can be nested up to three levels deep.                |
+| VR-PRO-004 | The site contact must belong to the property's customer.       | The site contact must be a contact of this property's customer. |
+| VR-PRO-005 | A service location that has child locations cannot be deleted. | This location has child locations. Move or delete them first.   |
 
 ## Notifications
 
