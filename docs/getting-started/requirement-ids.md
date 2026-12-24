@@ -14,6 +14,8 @@ Every item in this documentation has a stable ID. IDs are never reused or renumb
 | `FR-<module>-` | Functional requirement       | `FR-REQ-002`   |
 | `FR-…-nnn.n`   | Detailed requirement (FRS)   | `FR-REQ-002.1` |
 | `US-<module>-` | User story                   | `US-REQ-001`   |
+| `PC-<module>-` | Precondition                 | `PC-REQ-001`   |
+| `UJ-<module>-` | User journey                 | `UJ-REQ-001`   |
 | `VR-<module>-` | Validation rule              | `VR-REQ-004`   |
 | `NT-<module>-` | Notification                 | `NT-REQ-001`   |
 | `AC-<module>-` | Acceptance criterion         | `AC-REQ-002`   |

@@ -11,6 +11,32 @@ Hold one trusted record of every customer organisation and the people who may ac
 | BR-PR-003                | Authorised requester flag        |
 | BP-008                   | Contact notification preferences |
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                           | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| ------------------------------------------------ | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View customers and contacts                      |      ✓      |      ✓      |     ✓      |     ✓      |      ✓      |   ✓   |
+| Create and edit customers and contacts           |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Change a customer's status, deactivate a contact |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Edit the SLA tier                                |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| See the tax / VAT number                         |      ✓      |      ✓      |     —      |     —      |      ✓      |   ✓   |
+| Delete customers and contacts                    |      —      |      —      |     —      |     —      |      —      |   ✓   |
+
+Customers (UR-005) have no access in release 1. A customer portal is open question OQ-REQ-001.
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| PC-CUS-001 | The user has the Operations Manager, Service Coordinator or System Administrator permission set group.                  |
+| PC-CUS-002 | The customer's country is in the FieldOps 360 country list. An administrator adds missing countries.                    |
+| PC-CUS-003 | To add a contact, the customer already exists.                                                                          |
+| PC-CUS-004 | To remove the Primary role from a contact, or deactivate it, another active contact is made Primary first (VR-CUS-001). |
+
 ## User stories
 
 | ID         | Story                                                                                                                                                                     | Requirements           |
@@ -34,6 +60,34 @@ Hold one trusted record of every customer organisation and the people who may ac
 | FR-CUS-004.2 | The customer page shall show totals: open requests, open work orders and work orders completed in the last 12 months.                  | Medium   |
 | FR-CUS-005.1 | Authorised users shall update customer details. Changes to status and customer type are recorded in history.                           | High     |
 | FR-CUS-005.2 | An **Inactive** or **On Hold** customer shall not be able to have new requests created.                                                | High     |
+
+## User journey
+
+### UJ-CUS-001 — Register a new customer
+
+| Step | Actor       | Action                                                                                                      | System response                                                                                     |
+| ---- | ----------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 1    | Coordinator | Opens **Customers** and clicks **New**                                                                      | Shows the customer form with Status set to Active                                                   |
+| 2    | Coordinator | Enters name, customer type, country and the other details, then clicks **Save**                             | Checks for possible duplicates (FR-CUS-001.2)                                                       |
+| 3    | Coordinator | If a duplicate warning appears: opens the existing customer, or confirms the new one is different and saves | Saves the customer and opens its page                                                               |
+| 4    | Coordinator | In **Contacts**, clicks **New** and adds the first contact with the Primary role and an email               | Blocks the save if the first contact is not Primary (VR-CUS-001) or has no valid email (VR-CUS-002) |
+| 5    | Coordinator | Adds more contacts, each with one or more roles                                                             | Marks a contact as an authorised requester when it has that role and is active (FR-CUS-002.3)       |
+| 6    | —           | —                                                                                                           | The customer is ready for properties ([Property management](./properties))                          |
+
+### UJ-CUS-002 — Change the primary contact
+
+| Step | Actor       | Action                                                                     | System response                                                                                          |
+| ---- | ----------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 1    | Coordinator | Opens the contact who will become Primary, adds the Primary role and saves | Removes the Primary role from the previous primary contact in the same save                              |
+| 2    | —           | —                                                                          | If the previous primary contact has no other role, blocks the save: give that contact another role first |
+
+### UJ-CUS-003 — Put a customer on hold or make it inactive
+
+| Step | Actor                      | Action                                                            | System response                                                                                               |
+| ---- | -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1    | Ops Manager or Coordinator | Edits the customer, sets Status to On Hold or Inactive, and saves | Records the change in the customer's history (FR-CUS-005.1)                                                   |
+| 2    | —                          | —                                                                 | Blocks Inactive while the customer has open work orders (VR-CUS-003)                                          |
+| 3    | —                          | —                                                                 | From now on, no new request can be created for the customer (FR-CUS-005.2). Existing properties stay editable |
 
 ## Screens and fields
 
@@ -67,6 +121,17 @@ Hold one trusted record of every customer organisation and the people who may ac
 | Contact roles         | Multi-select | Yes       | Primary, Authorised Requester, Site Contact, Billing |
 | Preferred channel     | Picklist     | No        | Email (default), Phone                               |
 | Active                | Checkbox     | Yes       | Default ticked                                       |
+
+## Buttons and actions
+
+| Button or action | Where                                      | Who sees it                     | What it does                                               | Rules                                                                                                             |
+| ---------------- | ------------------------------------------ | ------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| New (customer)   | Customers tab                              | Ops Manager, Coordinator, Admin | Opens the customer form                                    | Required fields; duplicate check (FR-CUS-001.2)                                                                   |
+| Edit             | Customer page                              | Ops Manager, Coordinator, Admin | Edits the customer's details                               | Only Ops Manager and Admin can change the SLA tier                                                                |
+| New (contact)    | Customer page, Contacts list; Contacts tab | Ops Manager, Coordinator, Admin | Adds a contact to the customer                             | VR-CUS-001, VR-CUS-002                                                                                            |
+| Edit (contact)   | Contact page                               | Ops Manager, Coordinator, Admin | Changes roles, preferred channel, email opt-out and Active | VR-CUS-001                                                                                                        |
+| New (property)   | Customer page, Properties list             | Ops Manager, Coordinator, Admin | Adds a property for this customer                          | VR-PRO-001                                                                                                        |
+| Delete           | Customer and contact pages                 | Admin                           | Deletes the record                                         | A customer with properties can't be deleted; the Primary contact can't be deleted while other contacts are active |
 
 ## Validations and messages
 

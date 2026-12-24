@@ -10,6 +10,31 @@ Record every building or site the organisation maintains, and the individual loc
 | FR-PRO-001 to FR-PRO-005 | Detailed requirements below        |
 | BR-PR-002                | Request must have a valid property |
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                           | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| ------------------------------------------------ | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View properties and service locations            |      ✓      |      ✓      |     ✓      |     ✓      |      ✓      |   ✓   |
+| Create and edit properties and service locations |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| See access instructions                          |      ✓      |      ✓      |     ✓      |     —      |      —      |   ✓   |
+| Move a property to another customer              |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Delete properties and service locations          |      —      |      —      |     —      |     —      |      —      |   ✓   |
+
+Moving a property needs the custom permission `FO360_Move_Property_Customer` ([Action permissions](/permissions/action-permissions)).
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| PC-PRO-001 | The user has the Operations Manager, Service Coordinator or System Administrator permission set group.                        |
+| PC-PRO-002 | The customer exists and is Active (VR-PRO-001).                                                                               |
+| PC-PRO-003 | To set a site contact, that contact belongs to the same customer (VR-PRO-004).                                                |
+| PC-PRO-004 | To add a location under another, the parent location is in the same property and is at level 1 or 2 (VR-PRO-002, VR-PRO-003). |
+
 ## User stories
 
 | ID         | Story                                                                                                                                                         | Requirements           |
@@ -30,6 +55,25 @@ Record every building or site the organisation maintains, and the individual loc
 | FR-PRO-004.2 | Requests and work orders shall be able to point to a property and, optionally, one of its service locations.                       | High     |
 | FR-PRO-005.1 | The property page shall list its assets, open requests, and work orders from the last 24 months.                                   | Medium   |
 | FR-PRO-005.2 | The property page shall show how many work orders it had in the last 90 days, to highlight problem properties.                     | Low      |
+
+## User journey
+
+### UJ-PRO-001 — Register a property and its locations
+
+| Step | Actor       | Action                                                                                                                   | System response                                                          |
+| ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| 1    | Coordinator | On the customer page, clicks **New** in Properties (or **New** on the Properties tab)                                    | Shows the property form. The Customer field offers only active customers |
+| 2    | Coordinator | Enters name, type, address, service region, and optionally coordinates, site contact and access instructions, then saves | Gives the property a `PRP-` number and opens its page with the map       |
+| 3    | Coordinator | In Service Locations, clicks **New** and adds "Tower B", type Building, no parent                                        | Saves it at level 1. Full path: Tower B                                  |
+| 4    | Coordinator | Adds "Floor 12" with parent Tower B                                                                                      | Saves it at level 2. Full path: Tower B › Floor 12                       |
+| 5    | Coordinator | Adds "Unit 1204" with parent Floor 12                                                                                    | Saves it at level 3. A fourth level is blocked (VR-PRO-003)              |
+
+### UJ-PRO-002 — Move a property to another customer
+
+| Step | Actor       | Action                                         | System response                                                                                                              |
+| ---- | ----------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Ops Manager | Edits the property, changes Customer and saves | Saves the change and records it in history. The new customer must be active (VR-PRO-001)                                     |
+| 2    | —           | —                                              | For a user without `FO360_Move_Property_Customer`, blocks the save: "Only managers can move a property to another customer." |
 
 ## Screens and fields
 
@@ -58,6 +102,17 @@ Record every building or site the organisation maintains, and the individual loc
 | Parent location | Lookup   | No       | Builds the hierarchy (maximum three levels)                 |
 | Location type   | Picklist | Yes      | Building, Floor, Unit, Room, Plant room, Roof, Outdoor area |
 | Active          | Checkbox | Yes      |                                                             |
+
+## Buttons and actions
+
+| Button or action        | Where                                 | Who sees it                        | What it does                                                       | Rules                                                             |
+| ----------------------- | ------------------------------------- | ---------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| New (property)          | Properties tab; customer page         | Ops Manager, Coordinator, Admin    | Opens the property form                                            | VR-PRO-001, VR-PRO-004                                            |
+| Edit                    | Property page                         | Ops Manager, Coordinator, Admin    | Edits the property                                                 | Changing Customer needs `FO360_Move_Property_Customer`            |
+| New (service location)  | Property page, Service Locations list | Ops Manager, Coordinator, Admin    | Adds a location to the property                                    | VR-PRO-002, VR-PRO-003                                            |
+| Edit (service location) | Location page                         | Ops Manager, Coordinator, Admin    | Renames it or moves it under another parent                        | VR-PRO-002, VR-PRO-003, also checked for the locations beneath it |
+| Map                     | Property page, right column           | Everyone who can open the property | Shows the coordinates, or the address when there are none          | FR-PRO-003.2                                                      |
+| Delete                  | Property and location pages           | Admin                              | Deletes the record. Deleting a property also deletes its locations | A location with child locations can't be deleted (VR-PRO-005)     |
 
 ## Validations and messages
 

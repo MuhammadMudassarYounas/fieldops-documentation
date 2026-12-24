@@ -13,6 +13,35 @@ Keep a list of approved external service providers, and record every cost of a j
 
 Full accounting, invoicing and payments are out of scope for release 1 (BRD section 6.2).
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                     | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| ------------------------------------------ | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View vendors                               |      ✓      |      ✓      |     —      |     ✓      |      ✓      |   ✓   |
+| Register and edit vendors                  |      —      |      —      |     —      |     ✓      |      —      |   ✓   |
+| Approve or suspend a vendor                |      ✓      |      —      |     —      |     ✓      |      —      |   ✓   |
+| View expenses                              |      ✓      |      ✓      |     ✓      |     ✓      |      ✓      |   ✓   |
+| Record, edit and submit own draft expenses |      ✓      |      ✓      |     ✓      |     —      |      —      |   ✓   |
+| Approve or reject submitted expenses       |      ✓      |      —      |     —      |     —      |      ✓      |   ✓   |
+| Delete expenses                            |      —      |      —      |     —      |     —      |      —      |   —   |
+
+Technicians record and see expenses only on jobs assigned to them. Approving vendors needs `FO360_Approve_Vendor` and approving expenses needs `FO360_Approve_Expense`. Nobody may approve their own expense (VR-EXP-005), and nobody deletes expenses (SP-005).
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                 |
+| ---------- | ---------------------------------------------------------------------------- |
+| PC-VEN-001 | The service categories list is set up (the same list as request categories). |
+| PC-VEN-002 | To approve or suspend a vendor, the user has `FO360_Approve_Vendor`.         |
+| PC-EXP-001 | The work order is open, not Closed or Cancelled (VR-EXP-007).                |
+| PC-EXP-002 | For a subcontractor cost, the vendor is Approved (VR-EXP-003).               |
+| PC-EXP-003 | Above the receipt limit, a receipt is available to attach (VR-EXP-004).      |
+| PC-EXP-004 | The approver is not the person who submitted the expense (VR-EXP-005).       |
+
 ## User stories
 
 | ID         | Story                                                                                                                                                           | Requirements           |
@@ -47,6 +76,25 @@ Full accounting, invoicing and payments are out of scope for release 1 (BRD sect
 | FR-EXP-003.3 | Approved expenses shall be added to the work order's actual cost (FR-WO-007.1) and cannot then be edited.                          | Medium   |
 | FR-EXP-003.4 | Managers shall have a list of Submitted expenses waiting for approval, oldest first.                                               | Medium   |
 
+## User journey
+
+### UJ-VEN-001 — Register and approve a vendor
+
+| Step | Actor                         | Action                                                                                                                      | System response                                                                                                             |
+| ---- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Vendor Manager                | Clicks **New** on the Vendors tab and enters name, service categories, contact, trade licence, insurance expiry and regions | Saves the vendor with Status Pending approval                                                                               |
+| 2    | Vendor Manager or Ops Manager | Clicks **Approve**                                                                                                          | Status becomes Approved. The vendor is now offered for subcontracting in its categories (FR-VEN-002.2)                      |
+| 3    | —                             | The insurance expires within 30 days                                                                                        | Emails the Vendor Manager (NT-VEN-001). After expiry, the vendor is treated as Suspended until it is renewed (FR-VEN-001.3) |
+
+### UJ-EXP-001 — Record and approve an expense
+
+| Step | Actor           | Action                                                                                                                        | System response                                                                                                                                               |
+| ---- | --------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Technician      | On an assigned work order, clicks **New** in Expenses and enters type, amount, date and description, and attaches the receipt | Saves the expense as Draft after checking VR-EXP-001 to VR-EXP-004                                                                                            |
+| 2    | Technician      | Clicks **Submit**                                                                                                             | Status becomes Submitted and the Finance Manager is notified (NT-EXP-001)                                                                                     |
+| 3    | Finance Manager | Opens it from **Expenses awaiting approval** and clicks **Approve**                                                           | Status becomes Approved. The amount is added to the work order's actual cost and the expense is locked (FR-EXP-003.3). The submitter is notified (NT-EXP-002) |
+| 3a   | Finance Manager | Or clicks **Reject** and gives a reason                                                                                       | Status becomes Rejected and the submitter is notified with the reason                                                                                         |
+
 ## Screens and fields
 
 ### Vendor
@@ -77,6 +125,17 @@ Full accounting, invoicing and payments are out of scope for release 1 (BRD sect
 | Status           | Picklist        | System      | Draft, Submitted, Approved, Rejected |
 | Approved by / at | User, Date/time | System      |                                      |
 | Rejection reason | Long text       | Conditional |                                      |
+
+## Buttons and actions
+
+| Button or action           | Where                          | Who sees it                                          | What it does                           | Rules                                |
+| -------------------------- | ------------------------------ | ---------------------------------------------------- | -------------------------------------- | ------------------------------------ |
+| New (vendor)               | Vendors tab                    | Vendor Manager, Admin                                | Registers a vendor                     | VR-VEN-001                           |
+| Approve / Suspend          | Vendor page                    | Users with `FO360_Approve_Vendor`                    | Changes the vendor status              | FR-VEN-001.2                         |
+| New (expense)              | Work order page, Expenses list | Ops Manager, Coordinator, assigned Technician, Admin | Records a cost for the job             | VR-EXP-001 to VR-EXP-004, VR-EXP-007 |
+| Submit                     | Expense page, Draft            | The person who recorded it                           | Sends the expense for approval         | —                                    |
+| Approve / Reject           | Expense page, Submitted        | Users with `FO360_Approve_Expense`                   | Approves, or rejects with a reason     | VR-EXP-005                           |
+| Expenses awaiting approval | Expenses tab, list view        | Finance Manager, Ops Manager, Admin                  | Lists Submitted expenses, oldest first | FR-EXP-003.4                         |
 
 ## Validations and messages
 
