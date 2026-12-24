@@ -29,6 +29,7 @@ Each permission set grants one capability. Groups combine them per persona.
 | `FO360_Operations_View_All`  | View All on customers, contacts, properties, assets, requests, work orders, technicians, plans, SLA breaches and expenses     |
 | `FO360_Customer_Manage`      | Create and edit customers, contacts, properties, service locations                                                            |
 | `FO360_Customer_Contract`    | Edit the customer SLA tier                                                                                                    |
+| `FO360_Asset_Decommission`   | Custom permission `FO360_Decommission_Asset` and the Decommission flow                                                        |
 | `FO360_Asset_Manage`         | Create and edit assets                                                                                                        |
 | `FO360_Request_Manage`       | Create and edit maintenance requests                                                                                          |
 | `FO360_Request_View`         | Read maintenance requests                                                                                                     |
@@ -61,6 +62,7 @@ Each permission set grants one capability. Groups combine them per persona.
 | `FO360_Operations_View_All`  |      ✓      |             |            |            |             |       |
 | `FO360_Customer_Manage`      |      ✓      |      ✓      |            |            |             |   ✓   |
 | `FO360_Customer_Contract`    |      ✓      |             |            |            |             |   ✓   |
+| `FO360_Asset_Decommission`   |      ✓      |             |            |            |             |   ✓   |
 | `FO360_Asset_Manage`         |      ✓      |      ✓      |            |            |             |   ✓   |
 | `FO360_Request_Manage`       |      ✓      |      ✓      |            |            |             |   ✓   |
 | `FO360_Request_View`         |             |             |            |            |      ✓      |       |

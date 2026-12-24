@@ -3,7 +3,7 @@
 | Document information | Details                                     |
 | -------------------- | ------------------------------------------- |
 | Document ID          | FO360-FRS-001                               |
-| Version              | 1.4                                         |
+| Version              | 1.5                                         |
 | Status               | Draft for review                            |
 | Parent document      | [FO360-BRD-001](/business-requirements/brd) |
 | Intended audience    | Business analysts, Salesforce team, QA      |
@@ -106,10 +106,11 @@ All open questions from every module, for the discovery workshop.
 
 ## Document history
 
-| Version | Date       | Author                    | Change                                                                                                                                                     |
-| ------- | ---------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft                                                                                                                                              |
-| 1.1     | 2026-12-24 | FieldOps 360 Project Team | AC-REQ-002 starts from Under Review; work order diagram shows every cancellation the transition table allows                                               |
-| 1.2     | 2026-12-24 | FieldOps 360 Project Team | VR-PRO-005 added: a service location with child locations cannot be deleted                                                                                |
-| 1.3     | 2026-12-24 | FieldOps 360 Project Team | Each module page gains Authorized users, Preconditions, User journey, and Buttons and actions. New open questions OQ-REQ-003 and OQ-PM-002                 |
-| 1.4     | 2026-12-24 | FieldOps 360 Project Team | Operations dashboard module (MOD-001, FR-DASH-001 to FR-DASH-012) added from the FRD; KPI-011 and KPI-012 added; open questions OQ-DASH-001 to OQ-DASH-005 |
+| Version | Date       | Author                    | Change                                                                                                                                                                    |
+| ------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft                                                                                                                                                             |
+| 1.1     | 2026-12-24 | FieldOps 360 Project Team | AC-REQ-002 starts from Under Review; work order diagram shows every cancellation the transition table allows                                                              |
+| 1.2     | 2026-12-24 | FieldOps 360 Project Team | VR-PRO-005 added: a service location with child locations cannot be deleted                                                                                               |
+| 1.3     | 2026-12-24 | FieldOps 360 Project Team | Each module page gains Authorized users, Preconditions, User journey, and Buttons and actions. New open questions OQ-REQ-003 and OQ-PM-002                                |
+| 1.4     | 2026-12-24 | FieldOps 360 Project Team | Operations dashboard module (MOD-001, FR-DASH-001 to FR-DASH-012) added from the FRD; KPI-011 and KPI-012 added; open questions OQ-DASH-001 to OQ-DASH-005                |
+| 1.5     | 2026-12-24 | FieldOps 360 Project Team | VR-AST-006 added: new assets need an active property. Asset status diagram shows that Needs attention can also be decommissioned, as the transition table already allowed |

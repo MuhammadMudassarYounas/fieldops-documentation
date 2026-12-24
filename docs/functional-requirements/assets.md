@@ -61,11 +61,11 @@ What must already be true before a user can start the work in this module.
 
 ### UJ-AST-001 — Register an asset
 
-| Step | Actor       | Action                                                                                                         | System response                                                                                                               |
-| ---- | ----------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Ops Manager | On the property page, clicks **New** in Assets                                                                 | Shows the asset form with the property filled in, Status Operational and Criticality Medium                                   |
-| 2    | Ops Manager | Enters name, category, service location, manufacturer, model, serial number, install date and warranty details | —                                                                                                                             |
-| 3    | Ops Manager | Saves                                                                                                          | Checks VR-AST-001, VR-AST-002, VR-AST-003 and VR-AST-005. Gives the asset an `AST-` number and calculates its warranty status |
+| Step | Actor       | Action                                                                                                         | System response                                                                                                                           |
+| ---- | ----------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Ops Manager | On the property page, clicks **New** in Assets                                                                 | Shows the asset form with the property filled in, Status Operational and Criticality Medium                                               |
+| 2    | Ops Manager | Enters name, category, service location, manufacturer, model, serial number, install date and warranty details | —                                                                                                                                         |
+| 3    | Ops Manager | Saves                                                                                                          | Checks VR-AST-001, VR-AST-002, VR-AST-003, VR-AST-005 and VR-AST-006. Gives the asset an `AST-` number and calculates its warranty status |
 
 ### UJ-AST-002 — Check an asset's history before a job
 
@@ -110,6 +110,7 @@ stateDiagram-v2
     Operational --> NeedsAttention: Fault reported
     NeedsAttention --> Operational: Repair closed
     NeedsAttention --> OutOfService: Unsafe or failed
+    NeedsAttention --> Decommissioned: Manager retires asset
     OutOfService --> Operational: Repair closed
     Operational --> Decommissioned: Manager retires asset
     OutOfService --> Decommissioned: Manager retires asset
@@ -126,20 +127,21 @@ stateDiagram-v2
 
 | Button or action | Where                                  | Who sees it                     | What it does                                     | Rules                                                  |
 | ---------------- | -------------------------------------- | ------------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
-| New (asset)      | Assets tab; property page, Assets list | Ops Manager, Coordinator, Admin | Opens the asset form                             | VR-AST-001 to VR-AST-005                               |
+| New (asset)      | Assets tab; property page, Assets list | Ops Manager, Coordinator, Admin | Opens the asset form                             | VR-AST-001 to VR-AST-006                               |
 | Edit             | Asset page                             | Ops Manager, Coordinator, Admin | Edits the asset                                  | Technicians can change only Status, on an assigned job |
 | Decommission     | Asset page                             | Ops Manager, Admin              | Sets Status to Decommissioned after confirmation | `FO360_Decommission_Asset`; cannot be undone           |
 | Delete           | Asset page                             | Admin                           | Deletes the asset                                | —                                                      |
 
 ## Validations and messages
 
-| ID         | Rule                                                                      | Message                                                              |
-| ---------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| VR-AST-001 | Warranty end date must be on or after warranty start date.                | Warranty end date can't be before the start date.                    |
-| VR-AST-002 | Install date cannot be in the future.                                     | Install date can't be in the future.                                 |
-| VR-AST-003 | The service location must belong to the asset's property.                 | Choose a service location in this asset's property.                  |
-| VR-AST-004 | A decommissioned asset cannot be selected on a new request or work order. | This asset is decommissioned and can't be used on new jobs.          |
-| VR-AST-005 | Serial number must be unique for the same manufacturer.                   | Another asset from this manufacturer already has this serial number. |
+| ID         | Rule                                                                                                               | Message                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| VR-AST-001 | Warranty end date must be on or after warranty start date.                                                         | Warranty end date can't be before the start date.                    |
+| VR-AST-002 | Install date cannot be in the future.                                                                              | Install date can't be in the future.                                 |
+| VR-AST-003 | The service location must belong to the asset's property.                                                          | Choose a service location in this asset's property.                  |
+| VR-AST-004 | A decommissioned asset cannot be selected on a new request or work order.                                          | This asset is decommissioned and can't be used on new jobs.          |
+| VR-AST-005 | Serial number must be unique for the same manufacturer.                                                            | Another asset from this manufacturer already has this serial number. |
+| VR-AST-006 | A new asset must belong to an active property. Existing assets stay editable when their property becomes inactive. | Choose an active property.                                           |
 
 ## Notifications
 

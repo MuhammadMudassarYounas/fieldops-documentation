@@ -3,7 +3,7 @@
 | Document information | Details                                                                                 |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | Document ID          | FO360-SEC-001                                                                           |
-| Version              | 1.1                                                                                     |
+| Version              | 1.2                                                                                     |
 | Status               | Draft for review                                                                        |
 | Parent documents     | [FO360-BRD-001](/business-requirements/brd), [FO360-FRS-001](/functional-requirements/) |
 | Intended audience    | Business owners, Salesforce administrators, architects, QA                              |
@@ -68,3 +68,4 @@ Related open questions from the FRS: OQ-TEC-001 (technician licences) and OQ-REQ
 | ------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft                                                                                                                                                      |
 | 1.1     | 2026-12-24 | FieldOps 360 Project Team | Permission sets now grant exactly what the object access matrix states; master records are Public Read/Write; administrator group name corrected; OQ-SEC-005 added |
+| 1.2     | 2026-12-24 | FieldOps 360 Project Team | Permission set `FO360_Asset_Decommission` added: it carries `FO360_Decommission_Asset` and the Decommission flow, for Operations Managers and administrators       |
