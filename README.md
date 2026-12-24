@@ -21,7 +21,7 @@ Every business requirement has an ID (for example `FR-REQ-002`). That ID is trac
 | 02  | Business Requirements    | In progress |
 | 03  | Functional Requirements  | In progress |
 | 04  | User Roles & Permissions | In progress |
-| 05  | Data Architecture        | Planned     |
+| 05  | Data Architecture        | In progress |
 | 06  | Module Specifications    | Planned     |
 | 07  | Salesforce Automation    | Planned     |
 | 08  | Apex Development         | Planned     |

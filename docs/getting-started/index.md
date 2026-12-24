@@ -16,7 +16,7 @@ FieldOps 360 is a Salesforce-based field service and facility maintenance manage
 | 02  | [Business Requirements](/business-requirements/)     | BRD, stakeholders, processes and scope    | In progress |
 | 03  | [Functional Requirements](/functional-requirements/) | Detailed requirements and user stories    | In progress |
 | 04  | [User Roles & Permissions](/permissions/)            | Access matrix and sharing architecture    | In progress |
-| 05  | [Data Architecture](/data-architecture/)             | Objects, fields, relationships and ERD    | Planned     |
+| 05  | [Data Architecture](/data-architecture/)             | Objects, fields, relationships and ERD    | In progress |
 | 06  | [Module Specifications](/modules/)                   | Every module and screen                   | Planned     |
 | 07  | [Salesforce Automation](/automation/)                | Flow specifications and diagrams          | Planned     |
 | 08  | [Apex Development](/apex/)                           | Classes, triggers, methods and tests      | Planned     |
