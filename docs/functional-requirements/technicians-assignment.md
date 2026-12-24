@@ -11,6 +11,36 @@ Keep a profile of every technician (skills, region, working hours, availability)
 | FR-WO-004                 | Assignment screen                      |
 | BP-003, BO-002            | Suggested technicians, assignment time |
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                          | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| ----------------------------------------------- | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View technicians                                |      ✓      |      ✓      |     ✓      |     —      |      ✓      |   ✓   |
+| Register technicians                            |      —      |      —      |     —      |     —      |      —      |   ✓   |
+| Edit a technician's status, hours and job limit |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Add and edit skills                             |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Record absences                                 |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Assign or reassign technicians                  |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Assign despite a clash                          |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| View the technician calendar                    |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Use "My jobs" lists                             |      —      |      —      |     ✓      |     —      |      —      |   —   |
+| Delete technicians and skills                   |      —      |      —      |     —      |     —      |      —      |   ✓   |
+
+Assigning needs `FO360_Assign_Technician`. Assigning despite a clash also needs `FO360_Override_Assignment_Clash`. Technicians see their own employee data only.
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                                                                                                          |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PC-TEC-001 | The technician has a Salesforce user. The licence type is open question OQ-TEC-001.                                                                                   |
+| PC-TEC-002 | The service region and skill lists are set up.                                                                                                                        |
+| PC-TEC-003 | To assign, the work order is Scheduled with start, end and required skills (FR-WO-003).                                                                               |
+| PC-TEC-004 | At least one Active technician has every required skill and no absence at that time. If none does, the list is empty and the coordinator reschedules or subcontracts. |
+
 ## User stories
 
 | ID         | Story                                                                                                                                     | Requirements           |
@@ -51,6 +81,32 @@ Keep a profile of every technician (skills, region, working hours, availability)
 | FR-TEC-006.7 | Reassigning a job shall notify both the previous and the new technician.                                                                             | High     |
 | FR-TEC-004.1 | Coordinators shall see a calendar of technicians' jobs by day and week, filterable by region and skill.                                              | High     |
 | FR-TEC-005.1 | Technicians shall have "My jobs today" and "My open jobs" lists, usable on the Salesforce mobile app.                                                | High     |
+
+## User journey
+
+### UJ-TEC-001 — Register a technician
+
+| Step | Actor                | Action                                                                                                    | System response                                                         |
+| ---- | -------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1    | Admin                | Clicks **New** on the Technicians tab and chooses the user                                                | Shows the technician form                                               |
+| 2    | Admin                | Enters employee ID, mobile, home region, working days, working hours and maximum jobs per day, then saves | Checks that the employee ID is unique (VR-TEC-005)                      |
+| 3    | Admin or Ops Manager | Adds skills with level and certification expiry                                                           | An Active technician can now be offered for jobs that need those skills |
+
+### UJ-TEC-002 — Assign a job
+
+| Step | Actor       | Action                                                        | System response                                                                                                         |
+| ---- | ----------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 1    | Coordinator | On a Scheduled work order, clicks **Assign technician**       | Lists suitable technicians, ranked by region, then jobs that day, then skill level (FR-TEC-006.2, FR-TEC-006.3)         |
+| 2    | Coordinator | Compares region, skill match, jobs today and clashes          | —                                                                                                                       |
+| 3    | Coordinator | Clicks **Assign** next to a technician                        | Sets the lead technician, records the assignment time and notifies the technician (NT-TEC-001). Status becomes Assigned |
+| 3a   | Coordinator | Or clicks **Assign anyway** next to a technician with a clash | Asks for a reason (VR-TEC-003), then assigns                                                                            |
+| 4    | Coordinator | Later reassigns the job to another technician                 | Notifies both technicians (NT-TEC-001, NT-TEC-002)                                                                      |
+
+### UJ-TEC-003 — Record leave
+
+| Step | Actor       | Action                                                                            | System response                                                                                       |
+| ---- | ----------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 1    | Coordinator | On the technician page, clicks **New** in Absences and enters type, start and end | Checks the end is after the start (VR-TEC-002). The technician is not offered for jobs in that period |
 
 ## Screens and fields
 
@@ -95,6 +151,19 @@ Assign technician — WO-000456  HVAC · High · Marina Heights Tower · 24 Dec 
 │ Omar S.          │ Dubai N. │ HVAC Expert │ 1 / 6      │ WO-000441 10:30      │  [Assign anyway]
 └──────────────────┴──────────┴─────────────┴────────────┴──────────────────────┘
 ```
+
+## Buttons and actions
+
+| Button or action             | Where                                  | Who sees it                                                                                      | What it does                                             | Rules                                                                   |
+| ---------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| New (technician)             | Technicians tab                        | Admin                                                                                            | Registers a technician                                   | VR-TEC-005                                                              |
+| Edit                         | Technician page                        | Ops Manager, Admin                                                                               | Changes status, hours or job limit                       | Can't make a technician Inactive while they have open jobs (VR-TEC-004) |
+| New (skill)                  | Technician page, Skills list           | Ops Manager, Admin                                                                               | Adds a skill with level and certification expiry         | —                                                                       |
+| New (absence)                | Technician page, Absences list         | Ops Manager, Coordinator, Admin                                                                  | Records leave, training or sickness                      | VR-TEC-002                                                              |
+| Assign technician            | Work order page                        | Users with `FO360_Assign_Technician`                                                             | Opens the assignment screen                              | FR-TEC-006.1                                                            |
+| Assign / Assign anyway       | Assignment screen                      | Users with `FO360_Assign_Technician`; Assign anyway also needs `FO360_Override_Assignment_Clash` | Assigns the technician                                   | VR-TEC-001, VR-TEC-003                                                  |
+| Technician calendar          | Technicians tab                        | Ops Manager, Coordinator, Admin                                                                  | Shows jobs by day and week, filtered by region and skill | FR-TEC-004.1                                                            |
+| My jobs today / My open jobs | Salesforce mobile app; Technician home | Technicians                                                                                      | Lists the technician's own jobs                          | FR-TEC-005.1                                                            |
 
 ## Validations and messages
 

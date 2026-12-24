@@ -22,6 +22,32 @@ Measure every request against the response and resolution times promised to the 
 | Paused time     | Time when the clock stops: request Pending Information, or work order On Hold for _Awaiting customer access_. |
 | At risk         | 75% of the allowed time has passed and the target is not met.                                                 |
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                                      | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| ----------------------------------------------------------- | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View SLA policies and business-hours calendars              |      ✓      |      ✓      |     —      |     —      |      ✓      |   ✓   |
+| Create and change SLA policies and business-hours calendars |      —      |      —      |     —      |     —      |      —      |   ✓   |
+| See deadlines and SLA status on requests and work orders    |      ✓      |      ✓      |     ✓      |     —      |      ✓      |   ✓   |
+| View SLA breaches                                           |      ✓      |      ✓      |     —      |     —      |      ✓      |   ✓   |
+| Record a breach reason                                      |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Delete SLA breaches                                         |      —      |      —      |     —      |     —      |      —      |   —   |
+
+Technicians see SLA status only on work orders assigned to them. Recording a breach reason needs `FO360_Explain_SLA_Breach`. Nobody, including administrators, can delete a breach (FR-SLA-005.3).
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| PC-SLA-001 | Each service region has a business-hours calendar with its public holidays (FR-SLA-001.2).                |
+| PC-SLA-002 | An active Standard-tier policy exists for every priority, so every request finds a policy (FR-SLA-001.3). |
+| PC-SLA-003 | The property has a service region, which chooses the calendar.                                            |
+| PC-SLA-004 | If the customer has no SLA tier, the Standard tier is used.                                               |
+
 ## User stories
 
 | ID         | Story                                                                                                                            | Requirements           |
@@ -69,6 +95,36 @@ Region calendar: Sunday to Thursday, 08:00–17:00. A **High** request is receiv
 - **Response due: Sunday 10:00.**
 
 If the request is Pending Information from Sunday 09:00 to 11:00, the deadline moves by 2 business hours to **Sunday 12:00**.
+
+## User journey
+
+### UJ-SLA-001 — Set up an SLA policy
+
+| Step | Actor | Action                                                                                    | System response                                                                                                |
+| ---- | ----- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1    | Admin | Clicks **New** on the SLA Policies tab                                                    | Shows the policy form                                                                                          |
+| 2    | Admin | Enters priority, SLA tier, response and resolution targets and the clock type, then saves | Checks VR-SLA-001 to VR-SLA-003. The policy applies only to requests received after this change (FR-SLA-001.4) |
+
+### UJ-SLA-002 — Follow a request against its deadlines
+
+| Step | Actor       | Action                                                                 | System response                                                                                                                                                        |
+| ---- | ----------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | —           | A request is saved                                                     | Chooses the policy, then calculates Response due and Resolution due in the property's business hours                                                                   |
+| 2    | —           | Every 15 minutes                                                       | Re-checks open requests. At 75% of the allowed time, marks the request At risk and alerts the coordinator and technician (NT-SLA-001)                                  |
+| 3    | Coordinator | Sees the amber status and acts, for example by assigning or escalating | —                                                                                                                                                                      |
+| 4    | —           | A deadline passes before it is met                                     | Records a breach and marks the request Breached. Alerts the coordinator and Operations Manager (NT-SLA-002), and the Business Owner for Critical requests (NT-SLA-003) |
+| 5    | Ops Manager | Opens the breach and records the reason                                | Saves the reason. The breach can't be deleted                                                                                                                          |
+
+## Buttons and actions
+
+| Button or action                      | Where                        | Who sees it                           | What it does                                               | Rules                    |
+| ------------------------------------- | ---------------------------- | ------------------------------------- | ---------------------------------------------------------- | ------------------------ |
+| New / Edit (SLA policy)               | SLA Policies tab             | Admin                                 | Creates or changes a policy                                | VR-SLA-001 to VR-SLA-003 |
+| Business-hours calendars and holidays | Administration settings      | Admin                                 | Maintains working days, hours and holidays per region      | FR-SLA-001.2             |
+| SLA status indicator                  | Request and work order pages | Everyone who can open the record      | Shows On track, At risk, Paused, Breached or Met in colour | FR-SLA-004.1; read-only  |
+| Edit breach reason                    | SLA breach page              | Users with `FO360_Explain_SLA_Breach` | Records why the target was missed                          | FR-SLA-005.3             |
+
+This module has no screen of its own for staff other than administrators. Its results appear on requests, work orders and [reports](./reports-dashboards).
 
 ## Validations and messages
 

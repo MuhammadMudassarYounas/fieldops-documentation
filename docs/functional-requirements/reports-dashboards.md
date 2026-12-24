@@ -13,6 +13,32 @@ Give each role the numbers it needs to run the operation, from a technician's ow
 
 Detailed report designs (filters, groupings, chart types) are specified in [10 Reports & Analytics](/reports/).
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                           | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| -------------------------------- | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| Operations overview dashboard    |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Coordinator workboard            |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| SLA performance dashboard        |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Technician home                  |      —      |      —      |     ✓      |     —      |      —      |   ✓   |
+| Cost overview dashboard          |      ✓      |      —      |     —      |     —      |      ✓      |   ✓   |
+| Preventive maintenance dashboard |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Export a report to Excel         |      —      |      —      |     —      |     —      |      —      |   ✓   |
+
+The Business Owner sees the Operations overview and SLA performance dashboards through the Operations Manager group. Every report shows only records the viewer can access (FR-REP-006.1). Export is given per user, as each client decides (FR-REP-006.2).
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------ |
+| PC-REP-001 | The modules that feed a KPI are live and hold data: requests, work orders, SLA and expenses.           |
+| PC-REP-002 | The user has their persona's permission set group, which opens the dashboard folders for that persona. |
+| PC-REP-003 | For cost KPIs, the company currency is set (decision ADR-005).                                         |
+
 ## User stories
 
 | ID         | Story                                                                                                                | Requirements             |
@@ -62,6 +88,32 @@ Detailed report designs (filters, groupings, chart types) are specified in [10 R
 | Technician home        | Field Technicians                  | My jobs today, my open jobs, my completed jobs this month                           |
 | Cost overview          | Finance Manager                    | KPI-008 trends, cost by customer and category, expenses awaiting approval           |
 | Preventive maintenance | Operations Manager                 | KPI-009, plans due in 30 days, failed checklist items                               |
+
+## User journey
+
+### UJ-REP-001 — Morning check by the Operations Manager
+
+| Step | Actor       | Action                                                  | System response                                                                     |
+| ---- | ----------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1    | Ops Manager | Opens the **Operations overview** dashboard             | Shows KPI-001 to KPI-004, KPI-010, open requests by priority and breaches this week |
+| 2    | Ops Manager | Clicks a chart segment, for example Overdue work orders | Opens the underlying report with that filter                                        |
+| 3    | Ops Manager | Opens a record from the report                          | Shows the record, if the user can access it                                         |
+| 4    | Ops Manager | If they have export permission, exports the report      | Downloads an Excel file                                                             |
+
+### UJ-REP-002 — A technician starts the day
+
+| Step | Actor      | Action                                                 | System response                                                    |
+| ---- | ---------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
+| 1    | Technician | Opens **Technician home** in the Salesforce mobile app | Shows my jobs today, my open jobs and my completed jobs this month |
+| 2    | Technician | Taps a job                                             | Opens the work order                                               |
+
+## Buttons and actions
+
+| Button or action | Where           | Who sees it                  | What it does                      | Rules        |
+| ---------------- | --------------- | ---------------------------- | --------------------------------- | ------------ |
+| Refresh          | Every dashboard | Everyone who can open it     | Reloads the data                  | —            |
+| Click a chart    | Every dashboard | Everyone who can open it     | Opens the report behind the chart | FR-REP-006.1 |
+| Export           | Report page     | Users with export permission | Downloads the report to Excel     | FR-REP-006.2 |
 
 ## Acceptance criteria
 

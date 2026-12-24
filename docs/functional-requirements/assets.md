@@ -10,6 +10,31 @@ Keep a register of the equipment the organisation maintains (chillers, lifts, pu
 | FR-AST-001 to FR-AST-005 | Detailed requirements below |
 | BP-004, BO-004           | Asset service history       |
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                 | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| -------------------------------------- | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View assets and their service history  |      ✓      |      ✓      |     ✓      |     ✓      |      ✓      |   ✓   |
+| Register and edit assets               |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Change asset status on an assigned job |      ✓      |      ✓      |     ✓      |     —      |      —      |   ✓   |
+| Decommission an asset                  |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Delete assets                          |      —      |      —      |     —      |     —      |      —      |   ✓   |
+
+Technicians can change only an asset's status, and only on a job assigned to them (FR-WO-006.3). Decommissioning needs `FO360_Decommission_Asset`. Costs in the service history are hidden from technicians ([Field access](/permissions/field-access)).
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID         | Precondition                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------- |
+| PC-AST-001 | The property exists.                                                                                  |
+| PC-AST-002 | To link a service location, it belongs to the asset's property (VR-AST-003).                          |
+| PC-AST-003 | The asset categories list is set up.                                                                  |
+| PC-AST-004 | To decommission, the user has `FO360_Decommission_Asset` and the asset is not already Decommissioned. |
+
 ## User stories
 
 | ID         | Story                                                                                                                             | Requirements           |
@@ -31,6 +56,30 @@ Keep a register of the equipment the organisation maintains (chillers, lifts, pu
 | FR-AST-005.1 | The asset page shall list every work order for the asset, with date, work type, technician, outcome and cost.       | High     |
 | FR-AST-005.2 | The asset page shall show the last service date and the next planned maintenance date.                              | High     |
 | FR-AST-005.3 | When an asset is moved to another location, the old and new locations shall be recorded in history.                 | Medium   |
+
+## User journey
+
+### UJ-AST-001 — Register an asset
+
+| Step | Actor       | Action                                                                                                         | System response                                                                                                               |
+| ---- | ----------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Ops Manager | On the property page, clicks **New** in Assets                                                                 | Shows the asset form with the property filled in, Status Operational and Criticality Medium                                   |
+| 2    | Ops Manager | Enters name, category, service location, manufacturer, model, serial number, install date and warranty details | —                                                                                                                             |
+| 3    | Ops Manager | Saves                                                                                                          | Checks VR-AST-001, VR-AST-002, VR-AST-003 and VR-AST-005. Gives the asset an `AST-` number and calculates its warranty status |
+
+### UJ-AST-002 — Check an asset's history before a job
+
+| Step | Actor      | Action                                      | System response                                                                                                                        |
+| ---- | ---------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Technician | Opens the asset from an assigned work order | Shows the asset page                                                                                                                   |
+| 2    | Technician | Reads the service history                   | Lists every work order with date, work type, technician and outcome, plus the last service date and the next planned date (FR-AST-005) |
+
+### UJ-AST-003 — Decommission an asset
+
+| Step | Actor       | Action                                     | System response                                                                                                                           |
+| ---- | ----------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Ops Manager | On the asset page, clicks **Decommission** | Asks for confirmation                                                                                                                     |
+| 2    | Ops Manager | Confirms                                   | Sets Status to Decommissioned. The asset can't be chosen on new requests or work orders (VR-AST-004) and can't return to an active status |
 
 ## Screens and fields
 
@@ -72,6 +121,15 @@ stateDiagram-v2
 | Any active status | Decommissioned | Operations Manager only                    |
 | Decommissioned    | Any            | Not allowed                                |
 | Others            | Others         | Coordinator, Technician on an assigned job |
+
+## Buttons and actions
+
+| Button or action | Where                                  | Who sees it                     | What it does                                     | Rules                                                  |
+| ---------------- | -------------------------------------- | ------------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
+| New (asset)      | Assets tab; property page, Assets list | Ops Manager, Coordinator, Admin | Opens the asset form                             | VR-AST-001 to VR-AST-005                               |
+| Edit             | Asset page                             | Ops Manager, Coordinator, Admin | Edits the asset                                  | Technicians can change only Status, on an assigned job |
+| Decommission     | Asset page                             | Ops Manager, Admin              | Sets Status to Decommissioned after confirmation | `FO360_Decommission_Asset`; cannot be undone           |
+| Delete           | Asset page                             | Admin                           | Deletes the asset                                | —                                                      |
 
 ## Validations and messages
 

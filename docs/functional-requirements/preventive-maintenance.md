@@ -10,6 +10,33 @@ Plan recurring maintenance for assets (for example quarterly chiller servicing) 
 | FR-PM-001 to FR-PM-005  | Detailed requirements below        |
 | BP-006, BO-005, KPI-009 | Plans, generation, completion rate |
 
+## Authorized users
+
+Who can do what in this module. ✓ means allowed. The full rules are in [04 User Roles & Permissions](/permissions/), which wins if the two ever differ.
+
+| Action                                             | Ops Manager | Coordinator | Technician | Vendor Mgr | Finance Mgr | Admin |
+| -------------------------------------------------- | :---------: | :---------: | :--------: | :--------: | :---------: | :---: |
+| View plans and checklist templates                 |      ✓      |      ✓      |     ✓      |     —      |      ✓      |   ✓   |
+| Create and edit plans; activate, pause or end them |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Create, edit and delete checklist templates        |      ✓      |      —      |     —      |     —      |      —      |   ✓   |
+| Schedule and assign generated work orders          |      ✓      |      ✓      |     —      |     —      |      —      |   ✓   |
+| Answer checklist items                             |      ✓      |      ✓      |     ✓      |     —      |      —      |   ✓   |
+| Raise a repair request from a failed item          |      —      |      —      |     ✓      |     —      |      —      |   —   |
+| Delete plans                                       |      —      |      —      |     —      |     —      |      —      |   ✓   |
+
+Technicians answer checklist items only on jobs assigned to them. Technicians have read-only access to requests, so how **Raise repair request** creates one is open question OQ-PM-002.
+
+## Preconditions
+
+What must already be true before a user can start the work in this module.
+
+| ID        | Precondition                                                                                                      |
+| --------- | ----------------------------------------------------------------------------------------------------------------- |
+| PC-PM-001 | The asset (or the property) exists, and the asset is not Decommissioned (VR-PM-005).                              |
+| PC-PM-002 | If the plan uses a checklist, its checklist items are set up.                                                     |
+| PC-PM-003 | For a work order to be generated, the plan is Active and its next due date is within its lead time (FR-PM-004.1). |
+| PC-PM-004 | The daily generation job is scheduled in the org (a post-deployment step).                                        |
+
 ## User stories
 
 | ID        | Story                                                                                                                              | Requirements         |
@@ -50,6 +77,26 @@ A plan "Chiller quarterly service" starts on 1 January, every 3 months, Fixed, l
 | 1 April   | 18 March              | 1 July               |
 | 1 July    | 17 June               | 1 October            |
 
+## User journey
+
+### UJ-PM-001 — Set up a maintenance plan
+
+| Step | Actor       | Action                                                                                                                                           | System response                                                                               |
+| ---- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| 1    | Ops Manager | On the asset page, clicks **New** in Maintenance Plans                                                                                           | Shows the plan form with the asset and property filled in, Status Draft and lead time 14 days |
+| 2    | Ops Manager | Enters name, work type, instructions, required skills, frequency (for example 3 Months), schedule basis and start date, and adds checklist items | Checks VR-PM-001 to VR-PM-004                                                                 |
+| 3    | Ops Manager | Sets Status to Active and saves                                                                                                                  | Sets the next due date to the start date. The plan now generates work orders                  |
+
+### UJ-PM-002 — Generated work order to inspection result
+
+| Step | Actor       | Action                                                                             | System response                                                                                                                                    |
+| ---- | ----------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | —           | The daily job runs                                                                 | Creates a Preventive work order for each Active plan due within its lead time, copies the checklist, and emails coordinators a summary (NT-PM-001) |
+| 2    | —           | —                                                                                  | For a Fixed plan, sets the next due date. A Floating plan waits for completion (FR-PM-004.4)                                                       |
+| 3    | Coordinator | Schedules and assigns the work order                                               | As in [Work orders](./work-orders)                                                                                                                 |
+| 4    | Technician  | Marks each checklist item Pass, Fail or Not applicable, with readings and comments | Blocks completion until every item is answered (VR-PM-006)                                                                                         |
+| 5    | Technician  | If an item failed, clicks **Raise repair request**                                 | Creates a request for the same asset (see OQ-PM-002) and alerts the Operations Manager (NT-PM-003)                                                 |
+
 ## Screens and fields
 
 ### Maintenance plan
@@ -70,6 +117,17 @@ A plan "Chiller quarterly service" starts on 1 January, every 3 months, Fixed, l
 | Next due date         | Date          | System      |                                                   |
 | Status                | Picklist      | Yes         | Draft, Active, Paused, Ended                      |
 | Checklist items       | Related list  | No          | Item text, order, reading required (Yes/No), unit |
+
+## Buttons and actions
+
+| Button or action                              | Where                                           | Who sees it                                   | What it does                                    | Rules                     |
+| --------------------------------------------- | ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------- | ------------------------- |
+| New (plan)                                    | Maintenance Plans tab; asset and property pages | Ops Manager, Admin                            | Opens the plan form                             | VR-PM-001 to VR-PM-004    |
+| Edit, including Status (Activate, Pause, End) | Plan page                                       | Ops Manager, Admin                            | Changes the plan, or starts or stops generation | VR-PM-005 when activating |
+| Plans due in the next 30 days                 | Maintenance Plans tab, list view                | Ops Manager, Coordinator, Admin               | Lists plans by next due date                    | FR-PM-003.2               |
+| New (checklist item)                          | Plan page, Checklist list                       | Ops Manager, Admin                            | Adds a step to the plan's checklist             | —                         |
+| Pass / Fail / Not applicable                  | Work order page, Checklist                      | Assigned technician, Coordinator, Ops Manager | Records the result of one item                  | FR-PM-005.1               |
+| Raise repair request                          | Work order page, when an item has failed        | Assigned technician                           | Creates a repair request for the same asset     | FR-PM-005.3, OQ-PM-002    |
 
 ## Validations and messages
 
@@ -102,6 +160,7 @@ A plan "Chiller quarterly service" starts on 1 January, every 3 months, Fixed, l
 
 ## Open questions
 
-| ID        | Question                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------- |
-| OQ-PM-001 | Should the default schedule basis be Fixed (planned date) or Floating (actual completion date)? |
+| ID        | Question                                                                                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OQ-PM-001 | Should the default schedule basis be Fixed (planned date) or Floating (actual completion date)?                                                                       |
+| OQ-PM-002 | Technicians have read-only access to requests. Should **Raise repair request** create the request automatically in system mode, or notify a coordinator to create it? |
