@@ -6,24 +6,27 @@ Columns: **Req** = required on save (Yes, No, or Cond = conditional, see notes).
 
 Standard object (ADR-002). Only FieldOps fields and the standard fields FieldOps uses are listed.
 
-| Label            | API name                | Type                               | Req | Notes                                            | Source       |
-| ---------------- | ----------------------- | ---------------------------------- | --- | ------------------------------------------------ | ------------ |
-| Customer name    | `Name`                  | Standard text                      | Yes |                                                  | FR-CUS-001.1 |
-| Record type      | `RecordTypeId`          | Standard                           | Yes | `Customer`                                       | ADR-002      |
-| Customer type    | `Customer_Type__c`      | Picklist                           | Yes | Commercial, Residential, Government, Internal    | FR-CUS-001.1 |
-| Customer status  | `Customer_Status__c`    | Picklist                           | Yes | Active (default), On Hold, Inactive              | FR-CUS-005.2 |
-| Industry         | `Industry`              | Standard picklist                  | No  | Values per FRS                                   | FR-CUS-001.1 |
-| Phone            | `Phone`                 | Standard phone                     | No  |                                                  |              |
-| Website          | `Website`               | Standard URL                       | No  |                                                  |              |
-| Billing address  | `BillingAddress`        | Standard address                   | No  |                                                  |              |
-| Country          | `Country__c`            | Picklist (global: FO360 Countries) | Yes | Drives default currency                          | FR-CUS-001.1 |
-| Currency         | `CurrencyIsoCode`       | Standard (multi-currency)          | Yes | Defaulted from country by automation (ADR-005)   | FR-GEN-051   |
-| SLA tier         | `SLA_Tier__c`           | Picklist                           | No  | Standard (default), Premium                      | FR-SLA-001.3 |
-| Account manager  | `Account_Manager__c`    | Lookup (User)                      | No  |                                                  | FR-CUS-001.1 |
-| Tax / VAT number | `Tax_Number__c`         | Text (50)                          | No  | Restricted field access                          | FR-CUS-001.1 |
-| Open requests    | `Open_Request_Count__c` | Number                             | No  | Maintained by automation (lookup, so no roll-up) | FR-CUS-004.2 |
+| Label                            | API name                       | Type                               | Req | Notes                                                             | Source       |
+| -------------------------------- | ------------------------------ | ---------------------------------- | --- | ----------------------------------------------------------------- | ------------ |
+| Customer name                    | `Name`                         | Standard text                      | Yes |                                                                   | FR-CUS-001.1 |
+| Record type                      | `RecordTypeId`                 | Standard                           | Yes | `Customer`                                                        | ADR-002      |
+| Customer type                    | `Customer_Type__c`             | Picklist                           | Yes | Commercial, Residential, Government, Internal                     | FR-CUS-001.1 |
+| Customer status                  | `Customer_Status__c`           | Picklist                           | Yes | Active (default), On Hold, Inactive                               | FR-CUS-005.2 |
+| Industry                         | `Industry`                     | Standard picklist                  | No  | Values per FRS                                                    | FR-CUS-001.1 |
+| Phone                            | `Phone`                        | Standard phone                     | No  |                                                                   |              |
+| Email                            | `Email__c`                     | Email                              | No  | Account has no standard email field; also used to find duplicates | FR-CUS-001.2 |
+| Website                          | `Website`                      | Standard URL                       | No  |                                                                   |              |
+| Billing address                  | `BillingAddress`               | Standard address                   | No  |                                                                   |              |
+| Country                          | `Country__c`                   | Picklist (global: FO360 Countries) | Yes | Drives default currency                                           | FR-CUS-001.1 |
+| Currency                         | `CurrencyIsoCode`              | Standard (multi-currency)          | Yes | Defaulted from country by automation (ADR-005)                    | FR-GEN-051   |
+| SLA tier                         | `SLA_Tier__c`                  | Picklist                           | No  | Standard (default), Premium                                       | FR-SLA-001.3 |
+| Account manager                  | `Account_Manager__c`           | Lookup (User)                      | No  |                                                                   | FR-CUS-001.1 |
+| Tax / VAT number                 | `Tax_Number__c`                | Text (50)                          | No  | Restricted field access                                           | FR-CUS-001.1 |
+| Open requests                    | `Open_Request_Count__c`        | Number                             | No  | Maintained by automation (lookup, so no roll-up)                  | FR-CUS-004.2 |
+| Open work orders                 | `Open_Work_Order_Count__c`     | Number                             | No  | Maintained by automation (lookup, so no roll-up)                  | FR-CUS-004.2 |
+| Work orders completed, 12 months | `Completed_Work_Orders_12M__c` | Number                             | No  | Maintained nightly                                                | FR-CUS-004.2 |
 
-Duplicate rule: **FO360 Customer duplicate** on name (fuzzy), phone and website, action _Alert_ (FR-CUS-001.2).
+Duplicate rule: **FO360 Customer duplicate** on name (fuzzy), email, phone and website, action _Alert_ (FR-CUS-001.2).
 
 ## Contact
 

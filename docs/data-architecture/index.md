@@ -3,7 +3,7 @@
 | Document information | Details                                                                    |
 | -------------------- | -------------------------------------------------------------------------- |
 | Document ID          | FO360-DAT-001                                                              |
-| Version              | 1.0                                                                        |
+| Version              | 1.1                                                                        |
 | Status               | Draft for review                                                           |
 | Parent documents     | [FO360-FRS-001](/functional-requirements/), [FO360-SEC-001](/permissions/) |
 | Intended audience    | Salesforce architects, administrators, developers, QA                      |
@@ -36,23 +36,23 @@ This document defines every object, field, relationship and reference list that 
 
 | Business name             | API name                         | Kind            | Record name     | Sharing (see [record access](/permissions/record-access)) |
 | ------------------------- | -------------------------------- | --------------- | --------------- | --------------------------------------------------------- |
-| Customer                  | `Account` (record type Customer) | Standard        | Customer name   | Public Read Only                                          |
+| Customer                  | `Account` (record type Customer) | Standard        | Customer name   | Public Read/Write                                         |
 | Contact                   | `Contact`                        | Standard        | Full name       | Controlled by Parent                                      |
-| Property                  | `Property__c`                    | Custom          | Property name   | Public Read Only                                          |
+| Property                  | `Property__c`                    | Custom          | Property name   | Public Read/Write                                         |
 | Service location          | `Service_Location__c`            | Custom          | Location name   | Controlled by Parent                                      |
-| Asset                     | `Equipment__c`                   | Custom          | Asset name      | Public Read Only                                          |
+| Asset                     | `Equipment__c`                   | Custom          | Asset name      | Public Read/Write                                         |
 | Maintenance request       | `Maintenance_Request__c`         | Custom          | `REQ-{000000}`  | Private                                                   |
 | Work order                | `Work_Order__c`                  | Custom          | `WO-{000000}`   | Private                                                   |
 | Work order checklist item | `Work_Order_Checklist_Item__c`   | Custom          | `WCI-{0000000}` | Controlled by Parent                                      |
 | Expense                   | `Expense__c`                     | Custom          | `EXP-{000000}`  | Controlled by Parent                                      |
-| Technician                | `Technician__c`                  | Custom          | Technician name | Public Read Only                                          |
+| Technician                | `Technician__c`                  | Custom          | Technician name | Public Read/Write                                         |
 | Technician skill          | `Technician_Skill__c`            | Custom          | `TSK-{000000}`  | Controlled by Parent                                      |
 | Technician absence        | `Technician_Absence__c`          | Custom          | `ABS-{000000}`  | Controlled by Parent                                      |
-| Maintenance plan          | `Maintenance_Plan__c`            | Custom          | Plan name       | Public Read Only                                          |
+| Maintenance plan          | `Maintenance_Plan__c`            | Custom          | Plan name       | Public Read/Write                                         |
 | Plan checklist item       | `Plan_Checklist_Item__c`         | Custom          | `PCI-{000000}`  | Controlled by Parent                                      |
 | SLA policy                | `SLA_Policy__c`                  | Custom          | Policy name     | Public Read Only                                          |
 | SLA breach                | `SLA_Breach__c`                  | Custom          | `SLB-{000000}`  | Controlled by Parent                                      |
-| Vendor                    | `Vendor__c`                      | Custom          | Vendor name     | Public Read Only                                          |
+| Vendor                    | `Vendor__c`                      | Custom          | Vendor name     | Public Read/Write                                         |
 | Application log           | `Application_Log__c`             | Custom          | `LOG-{0000000}` | Private (admins only)                                     |
 | Region settings           | `Service_Region_Setting__mdt`    | Custom metadata | Region          | —                                                         |
 | FieldOps settings         | `FieldOps_Setting__mdt`          | Custom metadata | Setting name    | —                                                         |
@@ -74,6 +74,7 @@ At these volumes, list views and reports must filter on indexed fields (status, 
 
 ## Document history
 
-| Version | Date       | Author                    | Change        |
-| ------- | ---------- | ------------------------- | ------------- |
-| 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft |
+| Version | Date       | Author                    | Change                                                                                                                    |
+| ------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft                                                                                                             |
+| 1.1     | 2026-12-24 | FieldOps 360 Project Team | Customer email and work order totals added; vendor filter, log clean-up schedule, technician access and sharing corrected |

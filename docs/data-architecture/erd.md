@@ -86,4 +86,4 @@ A work order stores its own `Customer__c`, `Property__c` and `Equipment__c` even
 
 - preventive work orders have no request;
 - reports and list views filter work orders directly by property and customer, using indexed lookups;
-- technicians need the property's access instructions without access to the request.
+- technicians can open the property and its access instructions directly from the job. They also have read-only access to the source request (AS-002).
