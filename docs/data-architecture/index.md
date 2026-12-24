@@ -3,7 +3,7 @@
 | Document information | Details                                                                    |
 | -------------------- | -------------------------------------------------------------------------- |
 | Document ID          | FO360-DAT-001                                                              |
-| Version              | 1.1                                                                        |
+| Version              | 1.2                                                                        |
 | Status               | Draft for review                                                           |
 | Parent documents     | [FO360-FRS-001](/functional-requirements/), [FO360-SEC-001](/permissions/) |
 | Intended audience    | Salesforce architects, administrators, developers, QA                      |
@@ -78,3 +78,4 @@ At these volumes, list views and reports must filter on indexed fields (status, 
 | ------- | ---------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | 2026-12-23 | FieldOps 360 Project Team | Initial draft                                                                                                             |
 | 1.1     | 2026-12-24 | FieldOps 360 Project Team | Customer email and work order totals added; vendor filter, log clean-up schedule, technician access and sharing corrected |
+| 1.2     | 2026-12-24 | FieldOps 360 Project Team | Asset property lookup notes VR-AST-006 (new assets need an active property)                                               |
