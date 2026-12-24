@@ -162,7 +162,7 @@ Closed, Rejected and Cancelled are **terminal statuses** (used by KPI-002 Open R
 | ID         | Given                                               | When                                                 | Then                                                                       |
 | ---------- | --------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
 | AC-REQ-001 | An active property with an authorised requester     | A coordinator logs a phone request                   | A `REQ-` number is shown and the requester receives NT-REQ-001             |
-| AC-REQ-002 | A new request                                       | The coordinator clicks Approve and create work order | A work order is created with the request's details; request is In Progress |
+| AC-REQ-002 | A request Under Review                              | The coordinator clicks Approve and create work order | A work order is created with the request's details; request is In Progress |
 | AC-REQ-003 | A new request                                       | The coordinator clicks Reject without a reason       | Save is blocked with VR-REQ-004                                            |
 | AC-REQ-004 | A request Under Review                              | The coordinator requests information                 | Status is Pending Information, SLA status is Paused, requester is emailed  |
 | AC-REQ-005 | A request with one work order                       | The work order is closed                             | The request becomes Resolved, then Closed after 3 days                     |

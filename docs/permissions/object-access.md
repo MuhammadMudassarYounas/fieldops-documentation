@@ -23,7 +23,7 @@ Object permissions say what a user _may_ do. [Record access](./record-access) th
 | Customer                  | C R E VA    | C R E       | R          | R          | R           | C R E D MA |
 | Contact                   | C R E VA    | C R E       | R          | R          | R           | C R E D MA |
 | Property                  | C R E VA    | C R E       | R          | R          | R           | C R E D MA |
-| Service location          | C R E       | C R E       | R          | —          | R           | C R E D MA |
+| Service location          | C R E       | C R E       | R          | R          | R           | C R E D MA |
 | Asset                     | C R E VA    | C R E       | R E        | R          | R           | C R E D MA |
 | Maintenance request       | C R E VA    | C R E       | R          | —          | R           | C R E MA   |
 | Work order                | C R E VA    | C R E       | R E        | R          | R VA        | C R E MA   |
@@ -32,10 +32,10 @@ Object permissions say what a user _may_ do. [Record access](./record-access) th
 | Technician skill          | C R E       | R           | R          | —          | —           | C R E D MA |
 | Technician absence        | C R E D     | C R E D     | R          | —          | —           | C R E D MA |
 | Maintenance plan          | C R E VA    | R           | R          | —          | R           | C R E D MA |
-| Plan checklist template   | C R E D     | R           | R          | —          | —           | C R E D MA |
+| Plan checklist template   | C R E D     | R           | R          | —          | R           | C R E D MA |
 | SLA policy                | R           | R           | —          | —          | R           | C R E D MA |
 | SLA breach                | R E VA      | R           | —          | —          | R           | R E VA     |
-| Vendor                    | R           | R           | —          | C R E VA   | R           | C R E D MA |
+| Vendor                    | R E         | R           | —          | C R E VA   | R           | C R E D MA |
 | Expense                   | C R E VA    | C R E       | C R E      | R          | R E VA      | C R E MA   |
 
 ## Rules behind the matrix
@@ -47,5 +47,7 @@ Object permissions say what a user _may_ do. [Record access](./record-access) th
 | Technicians have Edit on assets only to update status after a job (FR-WO-006.3); field-level security makes other asset fields read-only. | FR-WO-006.3          |
 | Coordinators can create and delete technician absences, because they record leave (FR-TEC-003.2).                                         | FR-TEC-003.2         |
 | Only administrators change SLA policies (FR-SLA-001.1).                                                                                   | FR-SLA-001           |
+| Operations Managers have Edit on vendors only to approve or suspend them; field-level security makes other vendor fields read-only.       | FR-VEN-001.2         |
+| Operations Managers have Edit on SLA breaches only to record the breach reason.                                                           | FR-SLA-005.3         |
 | Finance Manager has View All on work orders and expenses, to review all costs (FR-EXP-003).                                               | FR-EXP-003           |
 | Delete on master records (customers, properties, assets, plans) is for administrators only, for data clean-up before go-live.             | SP-001               |

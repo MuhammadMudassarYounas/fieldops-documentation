@@ -27,23 +27,25 @@ Status fields change only through the actions on the record (for example **Appro
 
 ## Sensitive fields
 
-| Object / field                             | Ops Manager | Coordinator | Technician | Vendor Mgr |  Finance Mgr   | Why                                               |
-| ------------------------------------------ | :---------: | :---------: | :--------: | :--------: | :------------: | ------------------------------------------------- |
-| Work order — Estimated cost                |      E      |      E      |     —      |     —      |       R        | Cost data is restricted (BRD section 10)          |
-| Work order — Actual cost                   |      R      |      R      |     —      |     —      |       R        | Restricted                                        |
-| Expense — Amount                           |      E      |      E      |  E (own)   |     R      |       R        | Technicians enter their own expenses              |
-| Expense — Rejection reason                 |      E      |      R      |     R      |     —      |       E        | Set by approvers                                  |
-| Customer — Tax / VAT number                |      R      |      R      |     —      |     —      |       R        | Not needed for field work                         |
-| Customer — SLA tier                        |      E      |      R      |     —      |     —      |       R        | Contract terms set by management                  |
-| Contact — Email, Mobile                    |      E      |      E      |     R      |     R      | R (OQ-SEC-003) | Technicians may need to call the site contact     |
-| Property — Access instructions             |      E      |      E      |     R      |     —      |       —        | Needed on site, not by finance                    |
-| Request — Priority                         |      E      |      E      |     R      |     —      |       R        | Critical needs a custom permission (FR-REQ-004.2) |
-| Request — Reason, Reason comment           |      E      |      E      |     R      |     —      |       R        | Set on reject or cancel                           |
-| Technician — Employee ID, Max jobs per day |      E      |      R      |  R (own)   |     —      |       R        | HR-style data                                     |
-| Technician — Mobile                        |      R      |      R      |     R      |     —      |       —        | Coordinators call technicians                     |
-| Vendor — Rating, Insurance expiry          |      R      |      R      |     —      |     E      |       R        | Vendor management data                            |
-| SLA breach — Breach reason                 |      E      |      R      |     —      |     —      |       R        | Explained by managers (FR-SLA-005.3)              |
-| Asset — all fields except Status           |      E      |      E      |     R      |     R      |       R        | Technicians only update status                    |
+| Object / field                             | Ops Manager | Coordinator |            Technician            | Vendor Mgr |  Finance Mgr   | Why                                                   |
+| ------------------------------------------ | :---------: | :---------: | :------------------------------: | :--------: | :------------: | ----------------------------------------------------- |
+| Work order — Estimated cost                |      E      |      E      |                —                 |     —      |       R        | Cost data is restricted (BRD section 10)              |
+| Work order — Actual cost                   |      R      |      R      |                —                 |     —      |       R        | Restricted                                            |
+| Expense — Amount                           |      E      |      E      | E (on assigned jobs, OQ-SEC-005) |     R      |       R        | Technicians enter their own expenses                  |
+| Expense — Rejection reason                 |      E      |      R      |                R                 |     —      |       E        | Set by approvers                                      |
+| Customer — Tax / VAT number                |      R      |      R      |                —                 |     —      |       R        | Not needed for field work                             |
+| Customer — SLA tier                        |      E      |      R      |                —                 |     —      |       R        | Contract terms set by management                      |
+| Contact — Email, Mobile                    |      E      |      E      |                R                 |     R      | R (OQ-SEC-003) | Technicians may need to call the site contact         |
+| Property — Access instructions             |      E      |      E      |                R                 |     —      |       —        | Needed on site, not by finance                        |
+| Request — Priority                         |      E      |      E      |                R                 |     —      |       R        | Critical needs a custom permission (FR-REQ-004.2)     |
+| Request — Reason, Reason comment           |      E      |      E      |                R                 |     —      |       R        | Set on reject or cancel                               |
+| Technician — Employee ID, Max jobs per day |      E      |      R      |             R (own)              |     —      |       R        | HR-style data                                         |
+| Technician — Mobile                        |      R      |      R      |                R                 |     —      |       —        | Coordinators call technicians                         |
+| Vendor — Rating, Insurance expiry          |      R      |      R      |                —                 |     E      |       R        | Vendor management data                                |
+| Vendor — Status                            |      E      |      R      |                —                 |     E      |       R        | Approving and suspending needs `FO360_Approve_Vendor` |
+| Vendor — all other fields                  |      R      |      R      |                —                 |     E      |       R        | Vendor Manager maintains vendors                      |
+| SLA breach — Breach reason                 |      E      |      R      |                —                 |     —      |       R        | Explained by managers (FR-SLA-005.3)                  |
+| Asset — all fields except Status           |      E      |      E      |                R                 |     R      |       R        | Technicians only update status                        |
 
 ## Customer-facing content
 

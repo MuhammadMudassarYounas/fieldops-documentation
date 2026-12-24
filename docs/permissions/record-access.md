@@ -8,21 +8,23 @@ The organisation-wide default (OWD) is the starting access to records a user doe
 
 | Object                    | Internal default     | External default     | Reason                                                                  |
 | ------------------------- | -------------------- | -------------------- | ----------------------------------------------------------------------- |
-| Customer                  | Public Read Only     | Private              | All staff need to look customers up; edits limited by object permission |
+| Customer                  | Public Read/Write    | Private              | All staff need to look customers up; edits limited by object permission |
 | Contact                   | Controlled by Parent | Private              | Follows the customer                                                    |
-| Property                  | Public Read Only     | Private              | Staff need to find properties                                           |
+| Property                  | Public Read/Write    | Private              | Staff need to find properties                                           |
 | Service location          | Controlled by Parent | Controlled by Parent | Part of the property                                                    |
-| Asset                     | Public Read Only     | Private              | Technicians check asset history                                         |
+| Asset                     | Public Read/Write    | Private              | Technicians check asset history                                         |
 | Maintenance request       | **Private**          | Private              | Operational data (SP-003)                                               |
 | Work order                | **Private**          | Private              | Technicians see only their jobs (SP-004)                                |
 | Work order checklist item | Controlled by Parent | Controlled by Parent | Part of the work order                                                  |
 | Expense                   | Controlled by Parent | Controlled by Parent | Follows the work order; approvers use View All                          |
-| Technician                | Public Read Only     | Private              | Coordinators choose technicians                                         |
+| Technician                | Public Read/Write    | Private              | Coordinators choose technicians                                         |
 | Technician skill, absence | Controlled by Parent | Controlled by Parent | Part of the technician                                                  |
-| Maintenance plan          | Public Read Only     | Private              | Reference data                                                          |
+| Maintenance plan          | Public Read/Write    | Private              | Reference data                                                          |
 | SLA policy                | Public Read Only     | Private              | Reference data                                                          |
 | SLA breach                | Controlled by Parent | Controlled by Parent | Follows the request                                                     |
-| Vendor                    | Public Read Only     | Private              | Coordinators choose vendors                                             |
+| Vendor                    | Public Read/Write    | Private              | Coordinators choose vendors                                             |
+
+Public Read/Write does not let everyone edit: only personas with Edit in the [object access matrix](./object-access) can. With Public Read Only, those personas could not edit records owned by someone else, for example a coordinator updating a customer or a technician updating an asset's status.
 
 "Grant access using hierarchies" stays on for all custom objects.
 
@@ -69,7 +71,7 @@ Technicians receive access to a work order **only while assigned to it** (SP-004
 
 This is built with **Apex managed sharing**, because the rules depend on the assignment, which declarative sharing rules cannot express. Managed shares survive owner changes, and the reason makes them auditable.
 
-Checklist items and expenses follow the work order (Controlled by Parent), so technicians reach them through the same share.
+Checklist items and expenses follow the work order (Controlled by Parent), so technicians reach them through the same share. This means a technician can see **every** expense on their assigned jobs, not only the ones they submitted (OQ-SEC-005).
 
 ## Ownership
 

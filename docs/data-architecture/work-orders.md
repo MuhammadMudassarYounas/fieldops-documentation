@@ -25,7 +25,7 @@ Columns as on [Customers and properties](./customers-properties).
 | Lead technician        | `Lead_Technician__c`        | Lookup (Technician)                         | System | Set by the assignment screen; filter: Active                                           | FR-WO-004.1  |
 | Assigned at            | `Assigned_At__c`            | Date/time                                   | System | Measures approval-to-assignment time                                                   | FR-TEC-006.6 |
 | Clash override reason  | `Clash_Override_Reason__c`  | Text (255)                                  | Cond   |                                                                                        | FR-TEC-006.5 |
-| Vendor                 | `Vendor__c`                 | Lookup (Vendor)                             | No     | Filter: Approved                                                                       | FR-WO-004.2  |
+| Vendor                 | `Vendor__c`                 | Lookup (Vendor)                             | No     | Filter: `Is_Usable__c` (approved, insurance not expired)                               | FR-WO-004.2  |
 | Status                 | `Status__c`                 | Picklist                                    | System | New, Scheduled, Assigned, Accepted, In Progress, On Hold, Completed, Closed, Cancelled | Status model |
 | Is closed              | `Is_Closed__c`              | Formula (checkbox)                          | System | Closed or Cancelled                                                                    | KPI-010      |
 | Hold reason            | `Hold_Reason__c`            | Picklist                                    | Cond   | Awaiting parts, Awaiting customer access, Awaiting vendor, Safety issue, Other         | VR-WO-004    |
@@ -61,18 +61,18 @@ Field history tracking: `Status__c`, `Lead_Technician__c`, `Priority__c`, `Sched
 
 ## Expense — `Expense__c`
 
-| Label            | API name              | Type                       | Req    | Notes                                                            | Source       |
-| ---------------- | --------------------- | -------------------------- | ------ | ---------------------------------------------------------------- | ------------ |
-| Expense number   | `Name`                | Auto number                | System | `EXP-{000000}`                                                   | FR-GEN-010   |
-| Work order       | `Work_Order__c`       | Master-detail (Work order) | Yes    | Not reparentable                                                 | FR-EXP-002.1 |
-| Type             | `Type__c`             | Picklist                   | Yes    | Labour, Materials, Subcontractor, Equipment hire, Travel, Other  | FR-EXP-001.2 |
-| Amount           | `Amount__c`           | Currency (16,2)            | Yes    | Greater than zero                                                | VR-EXP-001   |
-| Expense date     | `Expense_Date__c`     | Date                       | Yes    | Not in the future                                                | VR-EXP-002   |
-| Vendor           | `Vendor__c`           | Lookup (Vendor)            | Cond   | Required for Subcontractor; filter: Approved                     | VR-EXP-003   |
-| Description      | `Description__c`      | Text (255)                 | Yes    |                                                                  | FR-EXP-001.1 |
-| Receipt attached | `Receipt_Attached__c` | Checkbox                   | System | Set when a file is attached                                      | VR-EXP-004   |
-| Submitted by     | `Submitted_By__c`     | Lookup (User)              | System | Master-detail children have no owner, so the submitter is stored | VR-EXP-005   |
-| Status           | `Status__c`           | Picklist                   | System | Draft, Submitted, Approved, Rejected                             | FR-EXP-003.1 |
-| Approved by      | `Approved_By__c`      | Lookup (User)              | System |                                                                  | FR-EXP-003.2 |
-| Approved at      | `Approved_At__c`      | Date/time                  | System |                                                                  | FR-EXP-003.2 |
-| Rejection reason | `Rejection_Reason__c` | Long text (32,768)         | Cond   |                                                                  | FR-EXP-003.1 |
+| Label            | API name              | Type                       | Req    | Notes                                                                                | Source       |
+| ---------------- | --------------------- | -------------------------- | ------ | ------------------------------------------------------------------------------------ | ------------ |
+| Expense number   | `Name`                | Auto number                | System | `EXP-{000000}`                                                                       | FR-GEN-010   |
+| Work order       | `Work_Order__c`       | Master-detail (Work order) | Yes    | Not reparentable                                                                     | FR-EXP-002.1 |
+| Type             | `Type__c`             | Picklist                   | Yes    | Labour, Materials, Subcontractor, Equipment hire, Travel, Other                      | FR-EXP-001.2 |
+| Amount           | `Amount__c`           | Currency (16,2)            | Yes    | Greater than zero                                                                    | VR-EXP-001   |
+| Expense date     | `Expense_Date__c`     | Date                       | Yes    | Not in the future                                                                    | VR-EXP-002   |
+| Vendor           | `Vendor__c`           | Lookup (Vendor)            | Cond   | Required for Subcontractor; filter: `Is_Usable__c` (approved, insurance not expired) | VR-EXP-003   |
+| Description      | `Description__c`      | Text (255)                 | Yes    |                                                                                      | FR-EXP-001.1 |
+| Receipt attached | `Receipt_Attached__c` | Checkbox                   | System | Set when a file is attached                                                          | VR-EXP-004   |
+| Submitted by     | `Submitted_By__c`     | Lookup (User)              | System | Master-detail children have no owner, so the submitter is stored                     | VR-EXP-005   |
+| Status           | `Status__c`           | Picklist                   | System | Draft, Submitted, Approved, Rejected                                                 | FR-EXP-003.1 |
+| Approved by      | `Approved_By__c`      | Lookup (User)              | System |                                                                                      | FR-EXP-003.2 |
+| Approved at      | `Approved_At__c`      | Date/time                  | System |                                                                                      | FR-EXP-003.2 |
+| Rejection reason | `Rejection_Reason__c` | Long text (32,768)         | Cond   |                                                                                      | FR-EXP-003.1 |

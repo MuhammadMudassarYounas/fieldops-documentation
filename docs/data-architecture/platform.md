@@ -29,7 +29,7 @@ Records unexpected errors and integration failures for the support team (FR-GEN-
 | Record ID   | `Record_Id__c`   | Text (18)          | The record being processed     |
 | User        | `User__c`        | Lookup (User)      |                                |
 
-A weekly scheduled job deletes logs older than `Log_Retention_Days__c` (default 90 days).
+A scheduled job runs daily at 02:00 and deletes logs older than `Log_Retention_Days__c` (default 90 days).
 
 ## Global value sets
 

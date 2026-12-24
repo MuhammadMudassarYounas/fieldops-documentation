@@ -102,7 +102,9 @@ stateDiagram-v2
     Scheduled --> Cancelled
     Assigned --> Cancelled
     Accepted --> Cancelled
+    InProgress --> Cancelled
     OnHold --> Cancelled
+    Completed --> Cancelled
     Closed --> [*]
     Cancelled --> [*]
 ```
